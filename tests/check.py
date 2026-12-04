@@ -68,7 +68,7 @@ OLD_PAGES = ["index", "about", "contact", "product", "supplires", "techsupp",
 def check_seo():
     html = load()
     title = re.search(r"<title>(.*?)</title>", html).group(1)
-    assert len(title) <= 70 and "Hydraulic" in title, f"bad title {title!r}"
+    assert title == "Al Masry Office", f"title must be exactly 'Al Masry Office' (owner request), got {title!r}"
     desc = re.search(r'<meta name="description" content="([^"]*)"', html)
     assert desc and 50 <= len(desc.group(1)) <= 160, "meta description 50-160 chars"
     assert '<link rel="canonical" href="https://almasry-office.com/">' in html, "canonical"
