@@ -44,6 +44,21 @@ def check_content():
     assert 'role="tablist"' in html and html.count('role="tabpanel"') == 3, "need 3 tab panels"
 
 
+
+def check_motion():
+    html = load()
+    css = (SITE / "styles.css").read_text(encoding="utf-8")
+    assert '<script src="main.js" defer></script>' in html, "main.js not deferred"
+    assert (SITE / "main.js").exists(), "main.js missing"
+    assert "prefers-reduced-motion" in css, "no reduced-motion rule"
+    assert "hover:hover" in css.replace(" ", ""), "hover effects not gated"
+    assert re.search(r"\.js \.reveal\{", css), "reveal hiding must be scoped to .js"
+    assert not re.search(r"(^|})\.reveal\{[^}]*opacity:0", css), "bare .reveal hides content without JS"
+    m = re.search(r'<button[^>]*class="[^"]*menu-btn[^"]*"[^>]*>', html)
+    assert m and "aria-expanded=" in m.group(0) and "aria-controls=" in m.group(0), "mobile menu button needs aria"
+    assert "100svh" in css and "safe-area-inset" in css, "svh/safe-area missing"
+
+
 def main():
     checks = [f for n, f in sorted(globals().items()) if n.startswith("check_") and callable(f)]
     failed = 0
