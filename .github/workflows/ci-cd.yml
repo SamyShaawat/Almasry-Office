@@ -13,7 +13,12 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # Repo uses SHA-256 objects; actions/checkout fetches by SHA and fails, so clone by branch name.
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -31,7 +36,12 @@ jobs:
     env:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || 'demo.almasry-office.com' }}
     steps:
-      - uses: actions/checkout@v4
+      # Repo uses SHA-256 objects; actions/checkout fetches by SHA and fails, so clone by branch name.
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
