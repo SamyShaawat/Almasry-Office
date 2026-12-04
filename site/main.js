@@ -103,8 +103,7 @@
     })
   );
 
-  // Chip cascade index + cursor glow on cards
-  document.querySelectorAll(".chips").forEach((ul) => [...ul.children].forEach((li, n) => li.style.setProperty("--n", Math.min(n, 16))));
+  // Cursor glow on cards
   if (!reduce && matchMedia("(hover: hover)").matches) {
     document.querySelectorAll(".card").forEach((c) =>
       c.addEventListener("pointermove", (e) => {

@@ -100,8 +100,7 @@
   }
   .card-title { @apply text-lg font-semibold tracking-tight text-heading sm:text-xl; }
   .card-text { @apply mt-3 leading-relaxed text-body; }
-  /* Flowbite badge */
-  .badge { @apply rounded-sm border border-brand-subtle bg-brand-softer px-1.5 py-0.5 text-xs font-medium text-fg-brand-strong; }
+  .agent { @apply text-xs font-semibold tracking-wide text-fg-brand uppercase; }
   /* Flowbite alert (info) */
   .note { @apply rounded-base border border-brand-subtle bg-brand-softer p-4 text-sm text-fg-brand-strong; }
   .spec-head { @apply mb-2 text-xs font-semibold tracking-wider text-fg-brand uppercase; }
@@ -145,12 +144,11 @@
   .sub-head { @apply mt-5 mb-2 text-xs font-semibold tracking-wider text-fg-brand uppercase; }
   .figure { @apply mt-4 text-sm text-body; }
   .figure strong { @apply font-display text-3xl font-bold text-fg-brand; }
-  .chips { @apply mt-4 flex flex-wrap gap-2; }
-  .chips li { @apply rounded-full border border-default bg-neutral-secondary-soft px-3 py-1 text-xs font-medium text-heading transition-[background-color,color,border-color] duration-200; }
-  @media (hover: hover) { .chips li:hover { @apply border-brand bg-brand text-white; } }
-  .js .reveal .chips li { opacity: 0; transform: translateY(6px); transition: opacity 300ms var(--ease-out-ix), transform 300ms var(--ease-out-ix), background-color 200ms, color 200ms; }
-  .js .reveal.is-in .chips li { opacity: 1; transform: none; }
-  .js .reveal.is-in .chips li:nth-child(n) { transition-delay: calc(var(--n, 0) * 25ms + 150ms), calc(var(--n, 0) * 25ms + 150ms), 0ms, 0ms; }
+  /* Catalogue-style product lines: plain text in columns with hairline rules */
+  .lines { @apply mt-4 grid gap-x-6 text-sm text-heading sm:grid-cols-2; }
+  .lines li { @apply border-b border-default py-2 transition-[color,padding] duration-200; }
+  @media (hover: hover) { .lines li:hover { @apply pl-1 text-fg-brand; } }
+  .card.lg\:col-span-2 .lines { @apply lg:grid-cols-3; }
   .card { --mx: 50%; --my: 0%; }
   .card::after { content: ""; @apply pointer-events-none absolute inset-0 rounded-base opacity-0 transition-opacity duration-300; background: radial-gradient(420px circle at var(--mx) var(--my), rgb(52 74 121 / .09), transparent 60%); }
   @media (hover: hover) { .card:hover::after { opacity: 1; } }
