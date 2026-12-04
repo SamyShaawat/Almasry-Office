@@ -14,8 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
       - name: Build CSS
-        run: if [ -f tools/build.sh ]; then bash tools/build.sh; else echo "no build yet"; fi
+        run: if [ -f package.json ]; then npm ci && npm run build; else echo "no build yet"; fi
       - name: Checks
         run: python3 tests/check.py
 
@@ -29,8 +32,11 @@ jobs:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || 'public_html/new' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
       - name: Build CSS
-        run: if [ -f tools/build.sh ]; then bash tools/build.sh; fi
+        run: if [ -f package.json ]; then npm ci && npm run build; fi
       - name: Skip if no site yet
         id: guard
         run: if [ -d site ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "No site/ yet, skipping deploy"; fi
