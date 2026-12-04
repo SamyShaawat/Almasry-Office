@@ -5,6 +5,8 @@
 
 @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("assets/fonts/inter-400.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("assets/fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("assets/fonts/barlow-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("assets/fonts/barlow-condensed-700.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("assets/fonts/inter-700.woff2") format("woff2"); }
 
 /* Flowbite design tokens, brand coloured from the logo (navy #344a79, steel #868686) */
@@ -22,6 +24,7 @@
   --color-heading: #1a1f2b;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --ease-out-ix: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -35,7 +38,8 @@
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1280px]; padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
   @media (width >= 40rem) { .wrap { padding-inline: 2rem; } }
-  .h2 { @apply font-bold tracking-tight text-heading; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.15; }
+  .h2 { @apply font-display font-bold tracking-tight text-heading uppercase; font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem); line-height: 1; }
+  .display { @apply font-display font-bold text-heading uppercase; font-size: clamp(2.6rem, 1.6rem + 4.6vw, 5rem); line-height: .95; letter-spacing: -.01em; }
 
   /* Buttons */
   /* Flowbite button: primary + secondary (neutral) */
@@ -115,12 +119,74 @@
   .contact-list a, .link { @apply relative inline-flex min-h-11 items-center font-semibold text-fg-brand; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat; transition: background-size 250ms var(--ease-out-ix); }
   @media (hover: hover) { .contact-list a:hover, .link:hover { background-size: 100% 1px; } }
 
+
+  /* Hero stats + brand wall */
+  .stat { @apply flex items-baseline gap-2; }
+  .stat span { @apply font-display text-3xl font-bold text-fg-brand sm:text-4xl; }
+  .stat small { @apply text-sm text-body; }
+  .brand-wall { @apply grid grid-cols-2 gap-3 sm:grid-cols-3; }
+  .brand-tile { @apply relative flex h-full min-h-28 flex-col justify-between overflow-hidden rounded-base border border-default bg-neutral-primary-soft p-4 shadow-xs sm:min-h-32 sm:p-5; isolation: isolate; }
+  .brand-tile::before { content: ""; @apply absolute inset-0 -z-10 bg-brand; transform: translateY(101%); transition: transform 450ms var(--ease-out-ix); }
+  .brand-name { @apply font-display text-xl leading-none font-bold text-heading uppercase transition-[color,transform] duration-300 sm:text-2xl; overflow-wrap: anywhere; }
+  .brand-cat { @apply mt-3 text-xs font-medium text-body-subtle transition-colors duration-300; }
+  .brand-cat::after { content: " →"; @apply inline-block opacity-0 transition-[opacity,transform] duration-300; transform: translateX(-4px); }
+  @media (hover: hover) {
+    .brand-tile:hover::before, .brand-tile:focus-visible::before { transform: translateY(0); }
+    .brand-tile:hover .brand-name { @apply text-white; transform: translateY(-3px); }
+    .brand-tile:hover .brand-cat { @apply text-brand-soft; }
+    .brand-tile:hover .brand-cat::after { opacity: 1; transform: none; }
+  }
+
+  /* Brand cards */
+  .card-head { @apply flex flex-wrap items-center justify-between gap-2 border-b border-default pb-3; }
+  .brand-title { @apply font-display text-2xl leading-none font-bold text-heading uppercase sm:text-3xl; }
+  .sub-brand { @apply ml-1 align-middle font-sans text-sm font-semibold tracking-normal text-fg-brand normal-case; }
+  .cat { @apply text-xs font-medium text-body-subtle; }
+  .sub-head { @apply mt-5 mb-2 text-xs font-semibold tracking-wider text-fg-brand uppercase; }
+  .figure { @apply mt-4 text-sm text-body; }
+  .figure strong { @apply font-display text-3xl font-bold text-fg-brand; }
+  .chips { @apply mt-4 flex flex-wrap gap-2; }
+  .chips li { @apply rounded-full border border-default bg-neutral-secondary-soft px-3 py-1 text-xs font-medium text-heading transition-[background-color,color,border-color] duration-200; }
+  @media (hover: hover) { .chips li:hover { @apply border-brand bg-brand text-white; } }
+  .js .reveal .chips li { opacity: 0; transform: translateY(6px); transition: opacity 300ms var(--ease-out-ix), transform 300ms var(--ease-out-ix), background-color 200ms, color 200ms; }
+  .js .reveal.is-in .chips li { opacity: 1; transform: none; }
+  .js .reveal.is-in .chips li:nth-child(n) { transition-delay: calc(var(--n, 0) * 25ms + 150ms), calc(var(--n, 0) * 25ms + 150ms), 0ms, 0ms; }
+  .card { --mx: 50%; --my: 0%; }
+  .card::after { content: ""; @apply pointer-events-none absolute inset-0 rounded-base opacity-0 transition-opacity duration-300; background: radial-gradient(420px circle at var(--mx) var(--my), rgb(52 74 121 / .09), transparent 60%); }
+  @media (hover: hover) { .card:hover::after { opacity: 1; } }
+
+  /* Spec table */
+  .spec-table { @apply w-full min-w-[640px] text-left text-sm; }
+  .spec-table thead { @apply bg-neutral-secondary-medium text-xs text-heading uppercase; }
+  .spec-table th, .spec-table td { @apply px-4 py-2.5; }
+  .spec-table tbody tr { @apply border-t border-default transition-colors duration-200; }
+  .spec-table tbody th { @apply font-semibold text-heading; }
+  .spec-table td { @apply text-body; }
+  .spec-table td:nth-child(2), .spec-table td:nth-child(3) { @apply font-semibold whitespace-nowrap text-fg-brand; }
+  @media (hover: hover) { .spec-table tbody tr:hover { @apply bg-brand-softer; } }
+
+  /* About boxes */
+  .pill-box { @apply rounded-base border border-default bg-neutral-secondary-soft p-4 text-sm font-semibold text-heading; }
+
+  /* Contact */
+  .contact-head { @apply flex items-center gap-3; }
+  .icon-badge { @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-softer text-fg-brand transition-[background-color,color,transform] duration-300; }
+  @media (hover: hover) { .card:hover .icon-badge { @apply bg-brand text-white; transform: rotate(-6deg) scale(1.05); } }
+  .addr { @apply mt-3 flex gap-2 text-sm text-body; }
+  .addr svg { @apply text-fg-brand; }
+  .row-label { @apply inline-flex items-center gap-2; }
+  .row-label svg { @apply text-body-subtle; }
+  @media (hover: hover) { .contact-list li:hover .row-label svg { @apply text-fg-brand; animation: ring 600ms ease-in-out; } }
+  .mail-chip { @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-default bg-neutral-primary-soft px-4 text-sm font-semibold text-fg-brand shadow-xs transition-[background-color,color,border-color] duration-200; }
+  @media (hover: hover) { .mail-chip:hover { @apply border-brand bg-brand text-white; } }
+
   /* Scroll reveal: hidden only while JS runs, so content never disappears without JS */
   .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 500ms var(--ease-out-ix), transform 500ms var(--ease-out-ix); transition-delay: calc(var(--d, 0) * 70ms); }
   .js .reveal.is-in { opacity: 1; transform: none; }
 }
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ring { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
 @keyframes draw-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 @media (prefers-reduced-motion: reduce) {

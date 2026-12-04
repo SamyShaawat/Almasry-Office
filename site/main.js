@@ -95,6 +95,32 @@
     document.fonts && document.fonts.ready.then(() => moveIndicator(tabs.find((t) => t.tabIndex === 0)));
   }
 
+  // Brand tiles open their product tab
+  document.querySelectorAll("[data-open-tab]").forEach((a) =>
+    a.addEventListener("click", () => {
+      const i = tabs.findIndex((t) => t.id === a.dataset.openTab);
+      if (i >= 0) select(i);
+    })
+  );
+
+  // Chip cascade index + cursor glow on cards
+  document.querySelectorAll(".chips").forEach((ul) => [...ul.children].forEach((li, n) => li.style.setProperty("--n", Math.min(n, 16))));
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".card").forEach((c) =>
+      c.addEventListener("pointermove", (e) => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", e.clientX - r.left + "px");
+        c.style.setProperty("--my", e.clientY - r.top + "px");
+      })
+    );
+  }
+
+  // Re-stagger cards when switching tabs
+  tabs.forEach((t, i) => t.addEventListener("click", () => {
+    if (reduce) return;
+    panels[i].querySelectorAll(".reveal").forEach((el) => { el.classList.remove("is-in"); void el.offsetWidth; el.classList.add("is-in"); });
+  }));
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
