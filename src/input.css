@@ -1,0 +1,47 @@
+@import "tailwindcss" source("../site");
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("assets/fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("assets/fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("assets/fonts/inter-700.woff2") format("woff2"); }
+
+/* Siemens iX-inspired tokens, coloured from the logo */
+@theme {
+  --color-navy: #344a79;
+  --color-navy-700: #283a60;
+  --color-navy-50: #eef1f7;
+  --color-navy-100: #dde3ee;
+  --color-steel: #868686;
+  --color-steel-600: #5f6266;
+  --color-ink: #1a1f2b;
+  --color-line: #d9dde4;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-ix: 4px;
+  --ease-out-ix: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans antialiased; }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1280px]; padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
+  @media (width >= 40rem) { .wrap { padding-inline: 2rem; } }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-navy; }
+  .h2 { @apply font-bold tracking-tight text-ink; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.15; }
+
+  /* Scroll reveal: hidden only while JS runs, so content never disappears without JS */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 500ms var(--ease-out-ix), transform 500ms var(--ease-out-ix); transition-delay: calc(var(--d, 0) * 70ms); }
+  .js .reveal.is-in { opacity: 1; transform: none; }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes draw-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

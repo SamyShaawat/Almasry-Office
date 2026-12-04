@@ -1,4 +1,5 @@
 """Static checks for the landing page. Stdlib only. Exit 1 on any failure."""
+import re
 import sys
 from pathlib import Path
 
@@ -8,6 +9,19 @@ SITE = ROOT / "site"
 
 def load(name="index.html"):
     return (SITE / name).read_text(encoding="utf-8")
+
+
+def check_shell():
+    html = load()
+    assert html.count("<h1") == 1, "need exactly one <h1>"
+    for sid in ("about", "products", "contact"):
+        assert f'id="{sid}"' in html, f"missing section #{sid}"
+    assert '<link rel="stylesheet" href="styles.css">' in html, "styles.css not linked"
+    m = re.search(r'<img[^>]*src="assets/logo\.jpg"[^>]*>', html)
+    assert m, "logo img missing"
+    for attr in ("alt=", "width=", "height="):
+        assert attr in m.group(0), f"logo img missing {attr}"
+    assert (SITE / "styles.css").stat().st_size > 1000, "styles.css not built"
 
 
 def main():
