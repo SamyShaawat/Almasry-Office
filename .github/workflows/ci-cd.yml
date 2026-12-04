@@ -1,8 +1,7 @@
 name: CI/CD
 
+# Runs only when work is merged (pushed) into dev.
 on:
-  pull_request:
-    branches: [dev]
   push:
     branches: [dev]
 
@@ -17,7 +16,7 @@ jobs:
       - name: Checkout
         env:
           TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.head_ref || github.ref_name }}
+          BRANCH: ${{ github.ref_name }}
         run: git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/setup-node@v4
         with:
@@ -29,7 +28,6 @@ jobs:
 
   deploy:
     needs: ci
-    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     environment: production
     concurrency: deploy
@@ -40,7 +38,7 @@ jobs:
       - name: Checkout
         env:
           TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.head_ref || github.ref_name }}
+          BRANCH: ${{ github.ref_name }}
         run: git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
       - uses: actions/setup-node@v4
         with:
