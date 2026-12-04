@@ -58,7 +58,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="min-h-svh">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-ix focus:bg-navy focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-brand focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
   <header id="top" class="site-header sticky top-0 z-40 border-b border-transparent bg-white/90 backdrop-blur-sm transition-[border-color,box-shadow] duration-300">
     <div class="wrap flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
@@ -66,7 +66,7 @@
         <img src="assets/logo.jpg" alt="Al Masry Office for Industrial Services logo" width="276" height="70" class="h-10 w-auto sm:h-12">
       </a>
       <nav aria-label="Main" class="hidden md:block">
-        <ul class="flex items-center gap-8 text-sm font-semibold text-steel-600">
+        <ul class="flex items-center gap-8 text-sm font-semibold text-body">
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#products">Products</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
@@ -78,8 +78,8 @@
     </div>
     <nav id="mobile-nav" aria-label="Mobile" class="mobile-nav md:hidden" hidden>
       <ul class="wrap flex flex-col py-2 text-base font-semibold">
-        <li><a class="block border-b border-line py-4" href="#about">About</a></li>
-        <li><a class="block border-b border-line py-4" href="#products">Products</a></li>
+        <li><a class="block border-b border-default py-4" href="#about">About</a></li>
+        <li><a class="block border-b border-default py-4" href="#products">Products</a></li>
         <li><a class="block py-4" href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -87,16 +87,16 @@
 
   <main id="main">
     <!-- Hero -->
-    <section id="hero" class="relative overflow-hidden border-b border-line bg-navy-50">
+    <section id="hero" class="relative overflow-hidden border-b border-default bg-brand-softer">
       <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:py-24">
         <div class="lg:col-span-7">
           <p class="eyebrow hero-in" style="--i:0">Hydraulic · Pneumatic · Sealing</p>
-          <h1 class="hero-in mt-4 font-bold tracking-tight text-ink" style="--i:1; font-size:clamp(2rem,1.2rem + 3.6vw,3.75rem); line-height:1.05">
-            Al Masry Office<br><span class="text-navy">for Industrial Services</span>
+          <h1 class="hero-in mt-4 font-bold tracking-tight text-heading" style="--i:1; font-size:clamp(2rem,1.2rem + 3.6vw,3.75rem); line-height:1.05">
+            Al Masry Office<br><span class="text-fg-brand">for Industrial Services</span>
           </h1>
-          <span class="hero-line mt-6 block h-[3px] w-24 origin-left bg-navy" aria-hidden="true"></span>
-          <p class="hero-in mt-6 max-w-2xl text-base leading-relaxed text-steel-600 sm:text-lg" style="--i:2">
+          <span class="hero-line mt-6 block h-[3px] w-24 origin-left bg-brand" aria-hidden="true"></span>
+          <p class="hero-in mt-6 max-w-2xl text-base leading-relaxed text-body sm:text-lg" style="--i:2">
             In manufacturing, reliability is everything. And when it comes to crucial parts of your production system such as hydraulic, pneumatic, and sealing components, you will not find a company more reliable than Al Masry Office. We keep your factory moving.
           </p>
           <div class="hero-in mt-8 flex flex-wrap gap-3" style="--i:3">
@@ -104,36 +104,36 @@
             <a href="#contact" class="btn btn-ghost">Contact us</a>
           </div>
         </div>
-        <dl class="hero-in grid grid-cols-2 border border-line bg-white lg:col-span-5 lg:grid-cols-1" style="--i:4">
-          <div class="border-b border-r border-line p-5 sm:p-6 lg:border-r-0">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-steel">Established</dt>
-            <dd class="mt-1 text-3xl font-bold text-navy sm:text-4xl" data-count="1978">1978</dd>
+        <dl class="hero-in grid grid-cols-2 overflow-hidden rounded-base border border-default bg-neutral-primary-soft shadow-xs lg:col-span-5 lg:grid-cols-1" style="--i:4">
+          <div class="border-b border-r border-default p-5 sm:p-6 lg:border-r-0">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-body-subtle">Established</dt>
+            <dd class="mt-1 text-3xl font-bold text-fg-brand sm:text-4xl" data-count="1978">1978</dd>
           </div>
-          <div class="border-b border-line p-5 sm:p-6">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-steel">Alexandria office since</dt>
-            <dd class="mt-1 text-3xl font-bold text-navy sm:text-4xl" data-count="1992">1992</dd>
+          <div class="border-b border-default p-5 sm:p-6">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-body-subtle">Alexandria office since</dt>
+            <dd class="mt-1 text-3xl font-bold text-fg-brand sm:text-4xl" data-count="1992">1992</dd>
           </div>
           <div class="col-span-2 p-5 sm:p-6 lg:col-span-1">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-steel">Offices</dt>
-            <dd class="mt-1 text-lg font-semibold text-ink">Alexandria &amp; Borg El Arab, Egypt</dd>
+            <dt class="text-xs font-semibold uppercase tracking-wider text-body-subtle">Offices</dt>
+            <dd class="mt-1 text-lg font-semibold text-heading">Alexandria &amp; Borg El Arab, Egypt</dd>
           </div>
         </dl>
       </div>
     </section>
 
     <!-- About -->
-    <section id="about" aria-labelledby="about-title" class="border-b border-line">
+    <section id="about" aria-labelledby="about-title" class="border-b border-default">
       <div class="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-12">
         <div class="reveal lg:col-span-4">
           <p class="eyebrow">About us</p>
           <h2 id="about-title" class="h2 mt-3">Fluid power specialists since 1978</h2>
         </div>
-        <div class="space-y-5 text-base leading-relaxed text-steel-600 sm:text-lg lg:col-span-8">
+        <div class="space-y-5 text-base leading-relaxed text-body sm:text-lg lg:col-span-8">
           <p class="reveal" style="--d:1">Al Masry for Industrial Services was established in 1978 and has grown to be the largest supplier of hydraulic, pneumatic and sealing systems in Egypt.</p>
           <p class="reveal" style="--d:2">Al Masry Office for Industrial Services was established in Alexandria in 1992 as a distributor for Al Masry Industrial Services.</p>
           <p class="reveal" style="--d:3">Al Masry Office offers high-grade components, systems and a broad range of services, be it hydraulic, pneumatic or sealing systems for industry and factory automation, including mobile applications.</p>
           <p class="reveal" style="--d:4">Al Masry Office not only sells fluid power components but also gives you the service to overhaul equipment completely, and everything is tested and guaranteed.</p>
-          <ul class="reveal grid gap-px border border-line bg-line text-sm font-semibold text-ink sm:grid-cols-3" style="--d:5">
+          <ul class="reveal grid gap-px border border-default bg-default text-sm font-semibold text-heading sm:grid-cols-3" style="--d:5">
             <li class="bg-white p-4">Components &amp; systems</li>
             <li class="bg-white p-4">Complete overhaul service</li>
             <li class="bg-white p-4">Tested &amp; guaranteed</li>
@@ -143,14 +143,14 @@
     </section>
 
     <!-- Products -->
-    <section id="products" aria-labelledby="products-title" class="border-b border-line bg-navy-50/60">
+    <section id="products" aria-labelledby="products-title" class="border-b border-default bg-neutral-secondary-soft">
       <div class="wrap py-16 sm:py-24">
         <div class="reveal max-w-3xl">
           <p class="eyebrow">Products</p>
           <h2 id="products-title" class="h2 mt-3">Brands we supply</h2>
         </div>
 
-        <div class="reveal relative mt-10 border-b border-line" style="--d:1">
+        <div class="reveal relative mt-10 border-b border-default" style="--d:1">
           <div aria-label="Product categories" class="tabs -mb-px flex gap-1 overflow-x-auto">
             <button type="button" id="tab-hydraulic" aria-controls="panel-hydraulic" class="tab">Hydraulic</button>
             <button type="button" id="tab-pneumatic" aria-controls="panel-pneumatic" class="tab">Pneumatic</button>
@@ -258,7 +258,7 @@
           <h3 class="panel-title">Pneumatic</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
-              <h4 class="card-title">AVENTICS <span class="font-normal text-steel">(Emerson)</span></h4>
+              <h4 class="card-title">AVENTICS <span class="font-normal text-body-subtle">(Emerson)</span></h4>
               <p class="card-text">Pneumatic, electronic and electropneumatic components and systems for the automation of machines and production equipment — a wide range of standard products and customer-specific solutions.</p>
               <ul class="spec spec-cols mt-4">
                 <li>Pneumatic cylinders</li><li>Manual, mechanical and solenoid operated valves</li><li>Pressure and flow regulating valves</li><li>Air service units</li>
@@ -280,7 +280,7 @@
           <h3 class="panel-title">Sealing</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
-              <h4 class="card-title">Freudenberg Sealing Technologies <span class="font-normal text-steel">(Merkel)</span></h4>
+              <h4 class="card-title">Freudenberg Sealing Technologies <span class="font-normal text-body-subtle">(Merkel)</span></h4>
               <p class="card-text">A single-source, one-stop supplier with one of the world's widest ranges of seals and vibration control products — more than 300,000 items, plus customer-specific and complete sector-specific solutions.</p>
               <ul class="spec spec-cols mt-4">
                 <li>Merkel piston seals</li><li>Merkel rod seals</li><li>Merkel dust seals</li><li>Merkel guide rings</li><li>Merkel packings</li>
@@ -297,13 +297,13 @@
         <div class="reveal max-w-3xl">
           <p class="eyebrow">Contact</p>
           <h2 id="contact-title" class="h2 mt-3">Talk to our team</h2>
-          <p class="mt-4 text-steel-600">Email <a class="link" href="mailto:info@almasry-office.com">info@almasry-office.com</a></p>
+          <p class="mt-4 text-body">Email <a class="link" href="mailto:info@almasry-office.com">info@almasry-office.com</a></p>
         </div>
 
         <div class="mt-10 grid gap-6 lg:grid-cols-2">
           <article class="card reveal" itemscope itemtype="https://schema.org/LocalBusiness">
             <h3 class="card-title">Alexandria office</h3>
-            <address class="mt-2 not-italic text-steel-600">Semoha, Victor Amanwell St., Trade Market, Store 20, Alexandria, Egypt</address>
+            <address class="mt-2 not-italic text-body">Semoha, Victor Amanwell St., Trade Market, Store 20, Alexandria, Egypt</address>
             <ul class="contact-list mt-5">
               <li><span>Tel / Fax</span><a href="tel:+2034293041">+20 3 429 3041</a></li>
               <li><span>Tel</span><a href="tel:+2034264820">+20 3 426 4820</a></li>
@@ -321,7 +321,7 @@
           <div class="grid gap-6">
             <article class="card reveal" style="--d:1">
               <h3 class="card-title">Borg El Arab office</h3>
-              <address class="mt-2 not-italic text-steel-600">Aly Ibn Aby Taleb St., Commercial Housing, Building 17, Shop No. 37, Borg El Arab, Alexandria, Egypt</address>
+              <address class="mt-2 not-italic text-body">Aly Ibn Aby Taleb St., Commercial Housing, Building 17, Shop No. 37, Borg El Arab, Alexandria, Egypt</address>
               <ul class="contact-list mt-5">
                 <li><span>Tel / Fax</span><a href="tel:+2034593385">+20 3 459 3385</a></li>
               </ul>
@@ -344,7 +344,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-line bg-ink text-white/70">
+  <footer class="border-t border-default bg-dark-strong text-white/70">
     <div class="wrap flex flex-col gap-2 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p>&copy; <span data-year>2026</span> Al Masry Office for Industrial Services</p>
       <p>Powered by <a href="https://rowad.com" class="font-semibold text-white hover:underline" target="_blank" rel="noopener">Rowad</a></p>
