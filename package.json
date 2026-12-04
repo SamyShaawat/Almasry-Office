@@ -1,0 +1,14 @@
+{
+  "name": "almasry-office-site",
+  "private": true,
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o site/styles.css --minify",
+    "dev": "tailwindcss -i src/input.css -o site/styles.css --watch",
+    "check": "python3 tests/check.py"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}
