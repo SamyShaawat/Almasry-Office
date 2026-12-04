@@ -47,6 +47,20 @@ tests/check.py        stdlib HTML/content/SEO checks (grows per task)
 
 ---
 
+### Task 0: CI/CD (GitHub Actions → cPanel over SSH)
+
+Branch `task-0-ci-cd`. **Files:** `.github/workflows/ci-cd.yml`, `tests/check.py` (stub: runs every `check_*`, passes when none fail).
+
+- Triggers: `pull_request` → dev, `push` → dev.
+- Job `ci`: checkout, `bash tools/build.sh` (if present), `python3 tests/check.py`.
+- Job `deploy`: `needs: ci`, only `push` to `dev`, `environment: production`, `concurrency: deploy`. Writes `SSH_PRIVATE_KEY` to `~/.ssh/id`, `ssh-keyscan -p $SSH_PORT $SSH_HOST`, then `rsync -az --exclude-from=.deployignore site/ $SSH_USER@$SSH_HOST:$DEPLOY_PATH/` (no `--delete`).
+- `DEPLOY_PATH` = repo variable `vars.DEPLOY_PATH`, default `public_html/new` (preview at `/new/`) so half-built tasks never replace the live site. Launch = owner sets `DEPLOY_PATH=public_html`.
+- Skips deploy if `site/` missing.
+
+- [ ] Step 1: `python3 tests/check.py` passes locally (no checks yet).
+- [ ] Step 2: Workflow written; `actionlint` (if available) or YAML parse OK.
+- [ ] Step 3: Commit, push, PR → CI job green on the PR.
+
 ### Task 1: Scaffold, tokens, build, page shell
 
 Branch `task-1-scaffold`.
