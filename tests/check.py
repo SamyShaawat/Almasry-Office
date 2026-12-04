@@ -104,6 +104,8 @@ def check_review_fixes():
     assert re.search(r'&copy; <span data-year>\d{4}</span> Al Masry Office for Industrial Services', html), "footer copyright"
     assert 'href="https://rowad.com"' in html and "Powered by" in html, "Rowad credit"
     assert "data-year" in js, "year must be set dynamically"
+    for invented in ("Talk to our team", "Fluid power specialists", "Brands we supply", "Borg El Arab, Alexandria, Egypt"):
+        assert invented not in html, f"copy not from old site: {invented}"
     assert "eyebrow" not in html, "small labels above headings removed (owner request)"
 
 
