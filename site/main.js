@@ -47,12 +47,21 @@
   };
   btn.addEventListener("click", () => setMenu(btn.getAttribute("aria-expanded") !== "true"));
   menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
-  addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !menu.hidden) { setMenu(false); btn.focus(); }
+  });
   matchMedia("(min-width: 48rem)").addEventListener("change", (m) => m.matches && setMenu(false));
 
   // Product tabs
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  // Tab roles are added here so the no-JS page is a plain list of all panels.
+  const tabs = [...document.querySelectorAll(".tab")];
   const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  if (tabs.length) tabs[0].parentElement.setAttribute("role", "tablist");
+  tabs.forEach((t, i) => {
+    t.setAttribute("role", "tab");
+    panels[i].setAttribute("role", "tabpanel");
+    panels[i].setAttribute("aria-labelledby", t.id);
+  });
   const indicator = document.querySelector(".tab-indicator");
   const moveIndicator = (tab) => {
     indicator.style.width = tab.offsetWidth + "px";
@@ -85,6 +94,9 @@
     addEventListener("resize", () => moveIndicator(tabs.find((t) => t.tabIndex === 0)));
     document.fonts && document.fonts.ready.then(() => moveIndicator(tabs.find((t) => t.tabIndex === 0)));
   }
+
+  // Footer year
+  document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   // Count-up years (real values only; starts 40 below target)
   const counters = document.querySelectorAll("[data-count]");

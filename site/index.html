@@ -3,7 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Al Masry Office</title>
+  <title>Al Masry Office — Hydraulic, Pneumatic &amp; Sealing, Alexandria</title>
+  <meta name="description" content="Al Masry Office for Industrial Services, Alexandria, Egypt: hydraulic, pneumatic and sealing components, systems and overhaul service since 1978.">
+  <link rel="canonical" href="https://almasry-office.com/">
+  <meta name="theme-color" content="#344a79">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Al Masry Office">
+  <meta property="og:title" content="Al Masry Office for Industrial Services">
+  <meta property="og:description" content="Hydraulic, pneumatic and sealing components, systems and overhaul service in Alexandria, Egypt.">
+  <meta property="og:url" content="https://almasry-office.com/">
+  <meta property="og:image" content="https://almasry-office.com/assets/logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://almasry-office.com/#org",
+        "name": "Al Masry Office for Industrial Services",
+        "url": "https://almasry-office.com/",
+        "logo": "https://almasry-office.com/assets/logo.jpg",
+        "email": "info@almasry-office.com",
+        "foundingDate": "1992"
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Al Masry Office — Alexandria",
+        "parentOrganization": { "@id": "https://almasry-office.com/#org" },
+        "url": "https://almasry-office.com/",
+        "image": "https://almasry-office.com/assets/logo.jpg",
+        "email": "info@almasry-office.com",
+        "telephone": ["+2034293041", "+2034264820"],
+        "faxNumber": "+2034293041",
+        "address": { "@type": "PostalAddress", "streetAddress": "Semoha, Victor Amanwell St., Trade Market, Store 20", "addressLocality": "Alexandria", "addressCountry": "EG" }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Al Masry Office — Borg El Arab",
+        "parentOrganization": { "@id": "https://almasry-office.com/#org" },
+        "url": "https://almasry-office.com/",
+        "image": "https://almasry-office.com/assets/logo.jpg",
+        "email": "info@almasry-office.com",
+        "telephone": "+2034593385",
+        "faxNumber": "+2034593385",
+        "address": { "@type": "PostalAddress", "streetAddress": "Aly Ibn Aby Taleb St., Commercial Housing, Building 17, Shop No. 37", "addressLocality": "Borg El Arab, Alexandria", "addressCountry": "EG" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -101,16 +151,16 @@
         </div>
 
         <div class="reveal relative mt-10 border-b border-line" style="--d:1">
-          <div role="tablist" aria-label="Product categories" class="tabs -mb-px flex gap-1 overflow-x-auto">
-            <button role="tab" id="tab-hydraulic" aria-controls="panel-hydraulic" aria-selected="true" class="tab">Hydraulic</button>
-            <button role="tab" id="tab-pneumatic" aria-controls="panel-pneumatic" aria-selected="false" tabindex="-1" class="tab">Pneumatic</button>
-            <button role="tab" id="tab-sealing" aria-controls="panel-sealing" aria-selected="false" tabindex="-1" class="tab">Sealing</button>
+          <div aria-label="Product categories" class="tabs -mb-px flex gap-1 overflow-x-auto">
+            <button type="button" id="tab-hydraulic" aria-controls="panel-hydraulic" class="tab">Hydraulic</button>
+            <button type="button" id="tab-pneumatic" aria-controls="panel-pneumatic" class="tab">Pneumatic</button>
+            <button type="button" id="tab-sealing" aria-controls="panel-sealing" class="tab">Sealing</button>
           </div>
           <span class="tab-indicator" aria-hidden="true"></span>
         </div>
 
         <!-- Hydraulic -->
-        <div role="tabpanel" id="panel-hydraulic" aria-labelledby="tab-hydraulic" class="panel mt-8">
+        <div id="panel-hydraulic" data-tab="tab-hydraulic" class="panel mt-8">
           <h3 class="panel-title">Hydraulic</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
@@ -204,7 +254,7 @@
         </div>
 
         <!-- Pneumatic -->
-        <div role="tabpanel" id="panel-pneumatic" aria-labelledby="tab-pneumatic" class="panel mt-8">
+        <div id="panel-pneumatic" data-tab="tab-pneumatic" class="panel mt-8">
           <h3 class="panel-title">Pneumatic</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
@@ -226,7 +276,7 @@
         </div>
 
         <!-- Sealing -->
-        <div role="tabpanel" id="panel-sealing" aria-labelledby="tab-sealing" class="panel mt-8">
+        <div id="panel-sealing" data-tab="tab-sealing" class="panel mt-8">
           <h3 class="panel-title">Sealing</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
@@ -296,8 +346,8 @@
 
   <footer class="border-t border-line bg-ink text-white/70">
     <div class="wrap flex flex-col gap-2 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; Al Masry Office for Industrial Services</p>
-      <a href="#top" class="hover:text-white">Back to top</a>
+      <p>&copy; <span data-year>2026</span> Al Masry Office for Industrial Services</p>
+      <p>Powered by <a href="https://rowad.com" class="font-semibold text-white hover:underline" target="_blank" rel="noopener">Rowad</a></p>
     </div>
   </footer>
   <script src="main.js" defer></script>

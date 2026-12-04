@@ -73,6 +73,7 @@
   @media (hover: hover) { .tab:hover { @apply text-ink; } }
   .tab-indicator { @apply pointer-events-none absolute bottom-0 left-0 h-0.5 bg-navy transition-[transform,width] duration-300; width: 0; }
   .tabs { scrollbar-width: none; }
+  .no-js .tabs, .no-js .tab-indicator { display: none; }
   .panel-title { @apply mb-6 text-lg font-bold text-ink; }
   .js .panel-title { @apply sr-only; }
   .js .panel[hidden] { display: none; }
