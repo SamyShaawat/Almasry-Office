@@ -24,6 +24,26 @@ def check_shell():
     assert (SITE / "styles.css").stat().st_size > 1000, "styles.css not built"
 
 
+TEL = ["+2034293041", "+2034264820", "+2034593385", "+201001201144", "+201001664840",
+       "+201001664842", "+201001664841", "+201001664845", "+201001664843", "+201001664844"]
+BRANDS = ["Bosch Rexroth", "Eaton", "Vickers", "Char-Lynn", "Aeroquip", "Uranie",
+          "AVENTICS", "Emerson", "Metal Work", "Freudenberg Sealing Technologies", "Merkel"]
+
+
+def check_content():
+    html = load()
+    for tel in TEL:
+        assert f'href="tel:{tel}"' in html, f"missing tel:{tel}"
+    for brand in BRANDS:
+        assert brand in html, f"missing brand {brand}"
+    for s in ("1978", "1992", "Alexandria", "Borg El Arab", "mailto:info@almasry-office.com"):
+        assert s in html, f"missing {s}"
+    low = html.lower()
+    for bad in ("suez", "lorem", "testimonial"):
+        assert bad not in low, f"forbidden text {bad}"
+    assert 'role="tablist"' in html and html.count('role="tabpanel"') == 3, "need 3 tab panels"
+
+
 def main():
     checks = [f for n, f in sorted(globals().items()) if n.startswith("check_") and callable(f)]
     failed = 0

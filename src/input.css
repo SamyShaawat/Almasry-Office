@@ -32,6 +32,66 @@
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-navy; }
   .h2 { @apply font-bold tracking-tight text-ink; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.15; }
 
+  /* Buttons */
+  .btn { @apply inline-flex min-h-11 items-center justify-center rounded-ix px-5 text-sm font-semibold transition-[background-color,color,transform,box-shadow] duration-200; }
+  .btn-primary { @apply bg-navy text-white; }
+  .btn-ghost { @apply border border-navy text-navy; }
+  @media (hover: hover) {
+    .btn-primary:hover { @apply bg-navy-700; }
+    .btn-ghost:hover { @apply bg-navy text-white; }
+    .btn:hover { transform: translateY(-1px); }
+  }
+
+  /* Nav */
+  .nav-link { @apply relative py-2 transition-colors duration-200; }
+  .nav-link::after { content: ""; @apply absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-navy transition-transform duration-300; }
+  .nav-link[aria-current="true"] { @apply text-navy; }
+  .nav-link[aria-current="true"]::after { @apply scale-x-100; }
+  @media (hover: hover) { .nav-link:hover { @apply text-navy; } .nav-link:hover::after { @apply scale-x-100; } }
+  .site-header.is-scrolled { @apply border-line shadow-[0_1px_8px_rgb(26_31_43/0.06)]; }
+
+  /* Hero */
+  .hero-grid { background-image: linear-gradient(var(--color-navy-100) 1px, transparent 1px), linear-gradient(90deg, var(--color-navy-100) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom left, #000 0%, transparent 60%); opacity: .7; }
+  .hero-in { animation: fade-up 600ms var(--ease-out-ix) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+  .hero-line { animation: draw-line 700ms var(--ease-out-ix) 420ms both; }
+
+  /* Tabs */
+  .tab { @apply shrink-0 cursor-pointer px-4 py-3 text-sm font-semibold whitespace-nowrap text-steel-600 transition-colors duration-200 sm:px-6; }
+  .tab[aria-selected="true"] { @apply text-navy; }
+  @media (hover: hover) { .tab:hover { @apply text-ink; } }
+  .tab-indicator { @apply pointer-events-none absolute bottom-0 left-0 h-0.5 bg-navy transition-[transform,width] duration-300; width: 0; }
+  .tabs { scrollbar-width: none; }
+  .panel-title { @apply mb-6 text-lg font-bold text-ink; }
+  .js .panel-title { @apply sr-only; }
+  .js .panel[hidden] { display: none; }
+  .js .panel.is-active { animation: fade-up 350ms var(--ease-out-ix) both; }
+
+  /* Cards */
+  .card { @apply relative min-w-0 rounded-ix border border-line bg-white p-5 transition-[transform,box-shadow] duration-300 sm:p-7; overflow-wrap: anywhere; }
+  .card::before { content: ""; @apply absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-navy transition-transform duration-300; }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px -12px rgb(52 74 121 / 0.28); }
+    .card:hover::before { @apply scale-x-100; }
+  }
+  .card-title { @apply text-lg font-bold text-ink sm:text-xl; }
+  .card-text { @apply mt-3 leading-relaxed text-steel-600; }
+  .badge { @apply rounded-ix bg-navy-50 px-2 py-1 text-xs font-semibold tracking-wide text-navy uppercase; }
+  .note { @apply border-l-2 border-navy bg-navy-50 px-4 py-3 text-sm text-ink; }
+  .spec-head { @apply mb-2 text-xs font-semibold tracking-wider text-navy uppercase; }
+  .spec { @apply space-y-1 text-sm leading-relaxed text-steel-600; }
+  .spec li { @apply rounded-ix px-2 py-1 transition-colors duration-200; padding-left: 1rem; position: relative; }
+  .spec li::before { content: ""; @apply absolute top-[0.8em] left-1 h-1 w-1 bg-steel; }
+  @media (hover: hover) { .spec li:hover { @apply bg-navy-50 text-ink; } }
+  .spec strong { @apply font-semibold text-ink; }
+  .spec-cols { @apply grid gap-x-4 sm:grid-cols-2; }
+  .spec-cols li { margin-top: 0 !important; }
+
+  /* Contact */
+  .contact-list li { @apply flex flex-wrap items-center justify-between gap-x-4 border-b border-line py-2.5 last:border-0; }
+  .contact-list span { @apply text-sm text-steel-600; }
+  .contact-list a, .link { @apply relative inline-flex min-h-11 items-center font-semibold text-navy; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat; transition: background-size 250ms var(--ease-out-ix); }
+  @media (hover: hover) { .contact-list a:hover, .link:hover { background-size: 100% 1px; } }
+
   /* Scroll reveal: hidden only while JS runs, so content never disappears without JS */
   .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 500ms var(--ease-out-ix), transform 500ms var(--ease-out-ix); transition-delay: calc(var(--d, 0) * 70ms); }
   .js .reveal.is-in { opacity: 1; transform: none; }
