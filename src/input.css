@@ -50,6 +50,18 @@
   @media (hover: hover) { .nav-link:hover { @apply text-navy; } .nav-link:hover::after { @apply scale-x-100; } }
   .site-header.is-scrolled { @apply border-line shadow-[0_1px_8px_rgb(26_31_43/0.06)]; }
 
+  /* Mobile menu */
+  .site-header { padding-top: env(safe-area-inset-top); }
+  .menu-btn { @apply -mr-2 inline-flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-ix; }
+  .menu-bar { @apply block h-0.5 w-5 bg-ink transition-[transform,opacity] duration-300; }
+  .menu-btn[aria-expanded="true"] .menu-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] .menu-bar:nth-child(2) { opacity: 0; }
+  .menu-btn[aria-expanded="true"] .menu-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-nav { @apply border-t border-line bg-white; max-height: calc(100svh - 4rem); overflow-y: auto; animation: fade-up 250ms var(--ease-out-ix) both; }
+  .mobile-nav[hidden] { display: none; }
+  .no-js .mobile-nav[hidden] { display: block; animation: none; }
+  .no-js .menu-btn { display: none; }
+
   /* Hero */
   .hero-grid { background-image: linear-gradient(var(--color-navy-100) 1px, transparent 1px), linear-gradient(90deg, var(--color-navy-100) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom left, #000 0%, transparent 60%); opacity: .7; }
   .hero-in { animation: fade-up 600ms var(--ease-out-ix) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
