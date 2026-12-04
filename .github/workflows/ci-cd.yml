@@ -29,7 +29,7 @@ jobs:
     environment: production
     concurrency: deploy
     env:
-      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || 'public_html/new' }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || 'demo.almasry-office.com' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
