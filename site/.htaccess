@@ -4,22 +4,24 @@ RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Demo/preview host must not be indexed (lifted automatically on the live domain)
-<If "%{HTTP_HOST} =~ /^demo\./i">
-  Header set X-Robots-Tag "noindex, nofollow"
-</If>
+RewriteCond %{HTTP_HOST} ^demo\. [NC]
+RewriteRule ^ - [E=NOINDEX:1]
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow" env=NOINDEX
+</IfModule>
 
-# Old 2003 pages -> new single page
-Redirect 301 /index.shtml /
-Redirect 301 /about.shtml /#about
-Redirect 301 /contact.shtml /#contact
-Redirect 301 /product.shtml /#products
-Redirect 301 /supplires.shtml /#products
-Redirect 301 /techsupp.shtml /#contact
-Redirect 301 /00hydraulic.shtml /#products
-Redirect 301 /0hydraulic.shtml /#products
-Redirect 301 /0pneumatic.shtml /#products
-Redirect 301 /0sealing.shtml /#products
-Redirect 301 /electronic.shtml /#products
+# Old 2003 pages -> new single page (NE keeps # unencoded)
+RewriteRule ^index\.shtml$ / [R=301,L,NE]
+RewriteRule ^about\.shtml$ /#about [R=301,L,NE]
+RewriteRule ^contact\.shtml$ /#contact [R=301,L,NE]
+RewriteRule ^product\.shtml$ /#products [R=301,L,NE]
+RewriteRule ^supplires\.shtml$ /#products [R=301,L,NE]
+RewriteRule ^techsupp\.shtml$ /#contact [R=301,L,NE]
+RewriteRule ^00hydraulic\.shtml$ /#products [R=301,L,NE]
+RewriteRule ^0hydraulic\.shtml$ /#products [R=301,L,NE]
+RewriteRule ^0pneumatic\.shtml$ /#products [R=301,L,NE]
+RewriteRule ^0sealing\.shtml$ /#products [R=301,L,NE]
+RewriteRule ^electronic\.shtml$ /#products [R=301,L,NE]
 
 DirectoryIndex index.html
 

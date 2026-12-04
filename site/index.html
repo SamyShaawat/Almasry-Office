@@ -151,16 +151,16 @@
         </div>
 
         <div class="reveal relative mt-10 border-b border-line" style="--d:1">
-          <div role="tablist" aria-label="Product categories" class="tabs -mb-px flex gap-1 overflow-x-auto">
-            <button role="tab" id="tab-hydraulic" aria-controls="panel-hydraulic" aria-selected="true" class="tab">Hydraulic</button>
-            <button role="tab" id="tab-pneumatic" aria-controls="panel-pneumatic" aria-selected="false" tabindex="-1" class="tab">Pneumatic</button>
-            <button role="tab" id="tab-sealing" aria-controls="panel-sealing" aria-selected="false" tabindex="-1" class="tab">Sealing</button>
+          <div aria-label="Product categories" class="tabs -mb-px flex gap-1 overflow-x-auto">
+            <button type="button" id="tab-hydraulic" aria-controls="panel-hydraulic" class="tab">Hydraulic</button>
+            <button type="button" id="tab-pneumatic" aria-controls="panel-pneumatic" class="tab">Pneumatic</button>
+            <button type="button" id="tab-sealing" aria-controls="panel-sealing" class="tab">Sealing</button>
           </div>
           <span class="tab-indicator" aria-hidden="true"></span>
         </div>
 
         <!-- Hydraulic -->
-        <div role="tabpanel" id="panel-hydraulic" aria-labelledby="tab-hydraulic" class="panel mt-8">
+        <div id="panel-hydraulic" data-tab="tab-hydraulic" class="panel mt-8">
           <h3 class="panel-title">Hydraulic</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
@@ -254,7 +254,7 @@
         </div>
 
         <!-- Pneumatic -->
-        <div role="tabpanel" id="panel-pneumatic" aria-labelledby="tab-pneumatic" class="panel mt-8">
+        <div id="panel-pneumatic" data-tab="tab-pneumatic" class="panel mt-8">
           <h3 class="panel-title">Pneumatic</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
@@ -276,7 +276,7 @@
         </div>
 
         <!-- Sealing -->
-        <div role="tabpanel" id="panel-sealing" aria-labelledby="tab-sealing" class="panel mt-8">
+        <div id="panel-sealing" data-tab="tab-sealing" class="panel mt-8">
           <h3 class="panel-title">Sealing</h3>
           <div class="grid gap-6 lg:grid-cols-2">
             <article class="card reveal">
@@ -346,8 +346,8 @@
 
   <footer class="border-t border-line bg-ink text-white/70">
     <div class="wrap flex flex-col gap-2 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-      <p>&copy; Al Masry Office for Industrial Services</p>
-      <a href="#top" class="hover:text-white">Back to top</a>
+      <p>&copy; <span data-year>2026</span> Al Masry Office for Industrial Services</p>
+      <p>Powered by <a href="https://rowad.com" class="font-semibold text-white hover:underline" target="_blank" rel="noopener">Rowad</a></p>
     </div>
   </footer>
   <script src="main.js" defer></script>
