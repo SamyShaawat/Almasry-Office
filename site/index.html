@@ -56,6 +56,7 @@
   }
   </script>
   <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="min-h-svh">
@@ -87,68 +88,50 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
     <section id="hero" class="relative overflow-hidden border-b border-default bg-brand-softer">
       <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-      <div class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:py-24">
-        <div class="lg:col-span-7">
-          <h1 class="hero-in font-bold tracking-tight text-heading" style="--i:1; font-size:clamp(2rem,1.2rem + 3.6vw,3.75rem); line-height:1.05">
-            Al Masry Office<br><span class="text-fg-brand">for Industrial Services</span>
-          </h1>
-          <span class="hero-line mt-6 block h-[3px] w-24 origin-left bg-brand" aria-hidden="true"></span>
-          <p class="hero-in mt-6 max-w-2xl text-base leading-relaxed text-body sm:text-lg" style="--i:2">
-            In manufacturing, reliability is everything. And when it comes to crucial parts of your production system such as hydraulic, pneumatic, and sealing components, you will not find a company more reliable than Al Masry Office. We keep your factory moving.
-          </p>
-          <div class="hero-in mt-8 flex flex-wrap gap-3" style="--i:3">
+      <div class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+        <div class="lg:col-span-6">
+          <h1 class="display hero-in" style="--i:0">Al Masry Office<span class="block text-fg-brand">for Industrial Services</span></h1>
+          <span class="hero-line mt-5 block h-[3px] w-20 origin-left bg-brand" aria-hidden="true"></span>
+          <p class="hero-in mt-5 max-w-xl text-base leading-relaxed text-body sm:text-lg" style="--i:1">In manufacturing, reliability is everything. And when it comes to crucial parts of your production system such as hydraulic, pneumatic, and sealing components, you will not find a company more reliable than Al Masry Office. We keep your factory moving.</p>
+          <dl class="hero-in mt-6 flex flex-wrap gap-x-8 gap-y-3" style="--i:1">
+            <div><dt class="sr-only">Established</dt><dd class="stat"><span data-count="1978">1978</span><small>Established</small></dd></div>
+            <div><dt class="sr-only">Alexandria office since</dt><dd class="stat"><span data-count="1992">1992</span><small>Alexandria office</small></dd></div>
+            <div><dt class="sr-only">Offices</dt><dd class="stat"><span>2</span><small>Offices in Alexandria</small></dd></div>
+          </dl>
+          <div class="hero-in mt-7 flex flex-wrap gap-3" style="--i:2">
             <a href="#products" class="btn btn-primary">View products</a>
-            <a href="#contact" class="btn btn-ghost">Contact us</a>
+            <a href="#contact" class="btn btn-ghost"><svg class="h-4 w-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C3 4.1 4.1 3 5.5 3h1.6c.6 0 1.1.4 1.3 1l1 3.2c.2.6 0 1.2-.5 1.5l-1.4 1a11.5 11.5 0 0 0 5.8 5.8l1-1.4c.3-.5 1-.7 1.5-.5l3.2 1c.6.2 1 .7 1 1.3v1.6c0 1.4-1.1 2.5-2.5 2.5h-1C9.6 21 3 14.4 3 6.5v-1Z"/></svg>Contact us</a>
           </div>
         </div>
-        <dl class="hero-in grid grid-cols-2 overflow-hidden rounded-base border border-default bg-neutral-primary-soft shadow-xs lg:col-span-5 lg:grid-cols-1" style="--i:4">
-          <div class="border-b border-r border-default p-5 sm:p-6 lg:border-r-0">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-body-subtle">Established</dt>
-            <dd class="mt-1 text-3xl font-bold text-fg-brand sm:text-4xl" data-count="1978">1978</dd>
-          </div>
-          <div class="border-b border-default p-5 sm:p-6">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-body-subtle">Alexandria office since</dt>
-            <dd class="mt-1 text-3xl font-bold text-fg-brand sm:text-4xl" data-count="1992">1992</dd>
-          </div>
-          <div class="col-span-2 p-5 sm:p-6 lg:col-span-1">
-            <dt class="text-xs font-semibold uppercase tracking-wider text-body-subtle">Offices</dt>
-            <dd class="mt-1 text-lg font-semibold text-heading">Alexandria &amp; Borg El Arab, Egypt</dd>
-          </div>
-        </dl>
+        <nav aria-label="Brands" class="lg:col-span-6">
+          <ul class="brand-wall"><li><a href="#products" data-open-tab="tab-hydraulic" class="brand-tile hero-in" style="--i:2"><span class="brand-name">Bosch Rexroth</span><span class="brand-cat">Hydraulic</span></a></li><li><a href="#products" data-open-tab="tab-hydraulic" class="brand-tile hero-in" style="--i:3"><span class="brand-name">Eaton</span><span class="brand-cat">Hydraulic</span></a></li><li><a href="#products" data-open-tab="tab-hydraulic" class="brand-tile hero-in" style="--i:4"><span class="brand-name">Uranie</span><span class="brand-cat">Hydraulic</span></a></li><li><a href="#products" data-open-tab="tab-pneumatic" class="brand-tile hero-in" style="--i:5"><span class="brand-name">AVENTICS</span><span class="brand-cat">Pneumatic</span></a></li><li><a href="#products" data-open-tab="tab-pneumatic" class="brand-tile hero-in" style="--i:6"><span class="brand-name">Metal Work</span><span class="brand-cat">Pneumatic</span></a></li><li><a href="#products" data-open-tab="tab-sealing" class="brand-tile hero-in" style="--i:7"><span class="brand-name">Freudenberg</span><span class="brand-cat">Sealing</span></a></li></ul>
+        </nav>
       </div>
     </section>
 
-    <!-- About -->
     <section id="about" aria-labelledby="about-title" class="border-b border-default">
-      <div class="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-12">
-        <div class="reveal lg:col-span-4">
-          <h2 id="about-title" class="h2">Fluid power specialists since 1978</h2>
-        </div>
-        <div class="space-y-5 text-base leading-relaxed text-body sm:text-lg lg:col-span-8">
+      <div class="wrap grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-12">
+        <h2 id="about-title" class="h2 reveal lg:col-span-4">Fluid power specialists since 1978</h2>
+        <div class="space-y-4 text-base leading-relaxed text-body sm:text-lg lg:col-span-8">
           <p class="reveal" style="--d:1">Al Masry for Industrial Services was established in 1978 and has grown to be the largest supplier of hydraulic, pneumatic and sealing systems in Egypt.</p>
           <p class="reveal" style="--d:2">Al Masry Office for Industrial Services was established in Alexandria in 1992 as a distributor for Al Masry Industrial Services.</p>
           <p class="reveal" style="--d:3">Al Masry Office offers high-grade components, systems and a broad range of services, be it hydraulic, pneumatic or sealing systems for industry and factory automation, including mobile applications.</p>
           <p class="reveal" style="--d:4">Al Masry Office not only sells fluid power components but also gives you the service to overhaul equipment completely, and everything is tested and guaranteed.</p>
-          <ul class="reveal grid gap-px border border-default bg-default text-sm font-semibold text-heading sm:grid-cols-3" style="--d:5">
-            <li class="bg-white p-4">Components &amp; systems</li>
-            <li class="bg-white p-4">Complete overhaul service</li>
-            <li class="bg-white p-4">Tested &amp; guaranteed</li>
+          <ul class="reveal grid gap-3 pt-2 sm:grid-cols-3" style="--d:5">
+            <li class="pill-box">Components &amp; systems</li>
+            <li class="pill-box">Complete overhaul service</li>
+            <li class="pill-box">Tested &amp; guaranteed</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Products -->
     <section id="products" aria-labelledby="products-title" class="border-b border-default bg-neutral-secondary-soft">
-      <div class="wrap py-16 sm:py-24">
-        <div class="reveal max-w-3xl">
-          <h2 id="products-title" class="h2">Brands we supply</h2>
-        </div>
-
-        <div class="reveal relative mt-10 border-b border-default" style="--d:1">
+      <div class="wrap py-12 sm:py-16">
+        <h2 id="products-title" class="h2 reveal">Brands we supply</h2>
+        <div class="reveal relative mt-6 border-b border-default" style="--d:1">
           <div aria-label="Product categories" class="tabs -mb-px flex gap-1 overflow-x-auto">
             <button type="button" id="tab-hydraulic" aria-controls="panel-hydraulic" class="tab">Hydraulic</button>
             <button type="button" id="tab-pneumatic" aria-controls="panel-pneumatic" class="tab">Pneumatic</button>
@@ -157,185 +140,133 @@
           <span class="tab-indicator" aria-hidden="true"></span>
         </div>
 
-        <!-- Hydraulic -->
-        <div id="panel-hydraulic" data-tab="tab-hydraulic" class="panel mt-8">
+        <div id="panel-hydraulic" data-tab="tab-hydraulic" class="panel mt-6">
           <h3 class="panel-title">Hydraulic</h3>
-          <div class="grid gap-6 lg:grid-cols-2">
-            <article class="card reveal">
-              <h4 class="card-title">Bosch Rexroth</h4>
-              <p class="card-text">The technological and market leader in industrial and mobile hydraulics, with the world's biggest range of standard products, application-adapted products and special customized solutions for industrial hydraulics.</p>
-              <div class="mt-5 grid gap-5 sm:grid-cols-2">
-                <div>
-                  <h5 class="spec-head">Hydraulic pumps</h5>
-                  <ul class="spec">
-                    <li><strong>Axial piston pumps</strong> — swash plate and bent axis design for open and closed circuits; 10 to 1000 cm³; up to 420 bar; up to 5660 rpm</li>
-                    <li><strong>External gear pumps</strong> — 1 to 56 cm³; up to 280 bar; versions with differing flanges, shafts, built-on valves and multiple combinations</li>
-                    <li><strong>Internal gear pumps</strong> — 1.7 to 250 cm³; up to 330 bar</li>
-                    <li><strong>Variable vane pumps</strong> — 16 to 64 cm³; up to 210 bar</li>
-                    <li>Radial piston pumps</li>
-                  </ul>
-                </div>
-                <div>
-                  <h5 class="spec-head">Hydraulic motors</h5>
-                  <ul class="spec">
-                    <li><strong>Axial piston motors</strong> — swash plate and bent axis design for open and closed circuits; 5 to 1000 cm³; up to 400 bar; up to 10000 min⁻¹; torques up to 5570 Nm</li>
-                  </ul>
-                  <h5 class="spec-head mt-5">Switching valves</h5>
-                  <ul class="spec">
-                    <li><strong>Direct operated</strong> NS 6 and NS 10 — up to 350 bar, up to 120 L/min</li>
-                    <li><strong>Pilot operated</strong> NS 10 to NS 32 — up to 350 bar, up to 1100 L/min</li>
-                    <li>Internationally standardised porting patterns; extensive spool symbols and operating types</li>
-                  </ul>
-                </div>
-                <div>
-                  <h5 class="spec-head">Pressure, flow &amp; check valves</h5>
-                  <ul class="spec">
-                    <li>Pressure relief, pressure reducing and pressure sequence valves</li>
-                    <li>Throttle valves</li>
-                    <li>Check valves, pilot operated check valves</li>
-                    <li>2-way cartridge valves (logic elements)</li>
-                    <li>Servo valves, proportional valves</li>
-                  </ul>
-                </div>
-                <div>
-                  <h5 class="spec-head">Accumulators &amp; accessories</h5>
-                  <ul class="spec">
-                    <li>Bladder accumulators 1 to 50 litres</li>
-                    <li>Membrane accumulators 0.075 to 2.8 litres</li>
-                    <li>Safety and isolator blocks; charging and testing kits</li>
-                    <li>Mounting elements; accumulator loading valves</li>
-                    <li>Electronic components, systems and accessories</li>
-                  </ul>
-                </div>
+          <div class="grid gap-5 lg:grid-cols-2">
+            <article class="card reveal lg:col-span-2">
+              <header class="card-head"><h4 class="brand-title">Bosch Rexroth</h4><span class="cat">Industrial &amp; mobile hydraulics</span></header>
+              <p class="card-text">The technological and market leader in industrial and mobile hydraulics, with the world's biggest range of standard products, application-adapted products and special customized solutions.</p>
+              <div class="mt-5 overflow-x-auto rounded-base border border-default">
+                <table class="spec-table">
+                  <thead><tr><th scope="col">Product</th><th scope="col">Displacement / size</th><th scope="col">Max pressure</th><th scope="col">Other</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Axial piston pumps</th><td>10 – 1000 cm³</td><td>420 bar</td><td>Up to 5660 rpm · swash plate &amp; bent axis, open &amp; closed circuits</td></tr>
+                    <tr><th scope="row">External gear pumps</th><td>1 – 56 cm³</td><td>280 bar</td><td>Differing flanges, shafts, built-on valves, multiple combinations</td></tr>
+                    <tr><th scope="row">Internal gear pumps</th><td>1.7 – 250 cm³</td><td>330 bar</td><td>—</td></tr>
+                    <tr><th scope="row">Variable vane pumps</th><td>16 – 64 cm³</td><td>210 bar</td><td>—</td></tr>
+                    <tr><th scope="row">Axial piston motors</th><td>5 – 1000 cm³</td><td>400 bar</td><td>Up to 10000 min⁻¹ · torques up to 5570 Nm</td></tr>
+                    <tr><th scope="row">Directional valves, direct operated</th><td>NS 6, NS 10</td><td>350 bar</td><td>Up to 120 L/min</td></tr>
+                    <tr><th scope="row">Directional valves, pilot operated</th><td>NS 10 – NS 32</td><td>350 bar</td><td>Up to 1100 L/min</td></tr>
+                    <tr><th scope="row">Bladder accumulators</th><td>1 – 50 litres</td><td>—</td><td>—</td></tr>
+                    <tr><th scope="row">Membrane accumulators</th><td>0.075 – 2.8 litres</td><td>—</td><td>—</td></tr>
+                  </tbody>
+                </table>
               </div>
+              <h5 class="sub-head">Also available</h5>
+              <ul class="chips"><li>Radial piston pumps</li><li>Pressure relief valves</li><li>Pressure reducing valves</li><li>Pressure sequence valves</li><li>Throttle valves</li><li>Check valves</li><li>Pilot operated check valves</li><li>2-way cartridge valves</li><li>Servo valves</li><li>Proportional valves</li><li>Safety &amp; isolator blocks</li><li>Charging &amp; testing kits</li><li>Accumulator loading valves</li><li>Electronic components &amp; systems</li></ul>
             </article>
-
-            <div class="grid gap-6">
-              <article class="card reveal" style="--d:1">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h4 class="card-title">Eaton — Vickers</h4>
-                  <span class="badge">Sole agent</span>
-                </div>
-                <p class="card-text">Vickers develops and manufactures hydraulic, electronic and electrohydraulic systems and components which provide force and motion control for in-plant and mobile machinery. Versatile and performance-customized to operate all types of industrial equipment.</p>
-                <ul class="spec spec-cols mt-4">
-                  <li>Vane pumps</li><li>Piston pumps</li><li>Hydraulic motors</li><li>Pressure control valves</li>
-                  <li>Flow controls &amp; check valves</li><li>Directional control valves</li><li>Systemstak valves</li><li>Cartridge valves</li>
-                  <li>Servovalves, proportional valves &amp; electronics</li><li>Packaged systems</li><li>Hydraulic filters</li><li>Systemic contamination control</li>
-                </ul>
-              </article>
-              <article class="card reveal" style="--d:2">
-                <h4 class="card-title">Eaton</h4>
-                <p class="card-text">A worldwide leader in the design, manufacture and marketing of reliable, high-efficiency hydraulic systems and components.</p>
-                <ul class="spec spec-cols mt-4">
-                  <li>Light duty pumps</li><li>Medium duty piston pumps</li><li>Medium duty piston motors</li><li>Heavy duty piston pumps</li><li>Heavy duty piston motors</li>
-                </ul>
-              </article>
-              <article class="card reveal" style="--d:3">
-                <h4 class="card-title">Eaton — Char-Lynn</h4>
-                <p class="card-text">Char-Lynn hydraulic motors for slow speed, high torque applications such as conveyor drives, mixer drives and wheel motors, with excellent breakaway characteristics. Sizes from 8.2 cc/rev to 940 cc/rev, mounting configurations (flanges, shafts and ports) to suit almost any application, and a full range of spares and service.</p>
-              </article>
-            </div>
-
             <article class="card reveal" style="--d:1">
-              <h4 class="card-title">Eaton — Aeroquip</h4>
-              <p class="card-text">Fluid-power components recognised among mobile, industrial, aerospace, automotive, air conditioning and refrigeration customers: hoses, hose fittings, connectors, valves, clamps, and molded &amp; extruded plastics.</p>
-              <p class="note mt-4">We stock fresh hoses — every hose carries a clearly visible production date (for example, 4Q99 means 4th quarter 1999), so you always know when your hose was made.</p>
+              <header class="card-head"><h4 class="brand-title">Eaton <span class="sub-brand">Vickers</span></h4><span class="badge">Sole agent</span></header>
+              <p class="card-text">Hydraulic, electronic and electrohydraulic systems and components for force and motion control in in-plant and mobile machinery.</p>
+              <ul class="chips"><li>Vane pumps</li><li>Piston pumps</li><li>Hydraulic motors</li><li>Pressure control valves</li><li>Flow controls &amp; check valves</li><li>Directional control valves</li><li>Systemstak valves</li><li>Cartridge valves</li><li>Servovalves</li><li>Proportional valves &amp; electronics</li><li>Packaged systems</li><li>Hydraulic filters</li><li>Contamination control</li></ul>
             </article>
             <article class="card reveal" style="--d:2">
-              <h4 class="card-title">Uranie</h4>
-              <p class="card-text">Producing hard chrome-plated bars since 1986 in a wide variety of steel grades, chemistries and sizes for piston-rod and guide-post manufacturers.</p>
-              <ul class="spec spec-cols mt-4">
-                <li>Chrome plated rods</li><li>Hard chrome plating</li><li>Seamless tubes for hydraulic piping</li><li>Honed seamless tubes for hydraulic cylinders</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-
-        <!-- Pneumatic -->
-        <div id="panel-pneumatic" data-tab="tab-pneumatic" class="panel mt-8">
-          <h3 class="panel-title">Pneumatic</h3>
-          <div class="grid gap-6 lg:grid-cols-2">
-            <article class="card reveal">
-              <h4 class="card-title">AVENTICS <span class="font-normal text-body-subtle">(Emerson)</span></h4>
-              <p class="card-text">Pneumatic, electronic and electropneumatic components and systems for the automation of machines and production equipment — a wide range of standard products and customer-specific solutions.</p>
-              <ul class="spec spec-cols mt-4">
-                <li>Pneumatic cylinders</li><li>Manual, mechanical and solenoid operated valves</li><li>Pressure and flow regulating valves</li><li>Air service units</li>
-                <li>Installation material</li><li>Vacuum technology</li><li>Customer specific solutions</li>
-              </ul>
+              <header class="card-head"><h4 class="brand-title">Eaton</h4><span class="cat">Pumps &amp; motors</span></header>
+              <p class="card-text">A worldwide leader in reliable, high-efficiency hydraulic systems and components.</p>
+              <ul class="chips"><li>Light duty pumps</li><li>Medium duty piston pumps</li><li>Medium duty piston motors</li><li>Heavy duty piston pumps</li><li>Heavy duty piston motors</li></ul>
             </article>
             <article class="card reveal" style="--d:1">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h4 class="card-title">Metal Work</h4>
-                <span class="badge">Sole agent</span>
-              </div>
-              <p class="card-text">A leading Italian company in the manufacture and distribution of pneumatic components.</p>
+              <header class="card-head"><h4 class="brand-title">Eaton <span class="sub-brand">Char-Lynn</span></h4><span class="cat">Low speed, high torque</span></header>
+              <p class="card-text">Hydraulic motors with excellent breakaway characteristics for conveyor drives, mixer drives and wheel motors. Mounting flanges, shafts and ports to suit almost any application, plus a full range of spares and service.</p>
+              <p class="figure"><strong>8.2 – 940</strong> cc/rev</p>
+            </article>
+            <article class="card reveal" style="--d:2">
+              <header class="card-head"><h4 class="brand-title">Eaton <span class="sub-brand">Aeroquip</span></h4><span class="cat">Hoses &amp; fittings</span></header>
+              <p class="card-text">Fluid-power components for mobile, industrial, aerospace, automotive, air conditioning and refrigeration use.</p>
+              <ul class="chips"><li>Hoses</li><li>Hose fittings</li><li>Connectors</li><li>Valves</li><li>Clamps</li><li>Molded &amp; extruded plastics</li></ul>
+              <p class="note mt-4">We stock fresh hoses. Every hose carries a visible production date (4Q99 = 4th quarter 1999), so you always know when it was made.</p>
+            </article>
+            <article class="card reveal lg:col-span-2" style="--d:1">
+              <header class="card-head"><h4 class="brand-title">Uranie</h4><span class="cat">Chrome bars &amp; tubes · since 1986</span></header>
+              <p class="card-text">Hard chrome-plated bars in a wide variety of steel grades, chemistries and sizes for piston-rod and guide-post manufacturers.</p>
+              <ul class="chips"><li>Chrome plated rods</li><li>Hard chrome plating</li><li>Seamless tubes for hydraulic piping</li><li>Honed seamless tubes for hydraulic cylinders</li></ul>
             </article>
           </div>
         </div>
 
-        <!-- Sealing -->
-        <div id="panel-sealing" data-tab="tab-sealing" class="panel mt-8">
-          <h3 class="panel-title">Sealing</h3>
-          <div class="grid gap-6 lg:grid-cols-2">
+        <div id="panel-pneumatic" data-tab="tab-pneumatic" class="panel mt-6">
+          <h3 class="panel-title">Pneumatic</h3>
+          <div class="grid gap-5 lg:grid-cols-2">
             <article class="card reveal">
-              <h4 class="card-title">Freudenberg Sealing Technologies <span class="font-normal text-body-subtle">(Merkel)</span></h4>
-              <p class="card-text">A single-source, one-stop supplier with one of the world's widest ranges of seals and vibration control products — more than 300,000 items, plus customer-specific and complete sector-specific solutions.</p>
-              <ul class="spec spec-cols mt-4">
-                <li>Merkel piston seals</li><li>Merkel rod seals</li><li>Merkel dust seals</li><li>Merkel guide rings</li><li>Merkel packings</li>
-              </ul>
+              <header class="card-head"><h4 class="brand-title">AVENTICS <span class="sub-brand">Emerson</span></h4><span class="cat">Automation pneumatics</span></header>
+              <p class="card-text">Pneumatic, electronic and electropneumatic components and systems for automating machines and production equipment.</p>
+              <ul class="chips"><li>Pneumatic cylinders</li><li>Manual, mechanical &amp; solenoid valves</li><li>Pressure &amp; flow regulating valves</li><li>Air service units</li><li>Installation material</li><li>Vacuum technology</li><li>Customer specific solutions</li></ul>
+            </article>
+            <article class="card reveal" style="--d:1">
+              <header class="card-head"><h4 class="brand-title">Metal Work</h4><span class="badge">Sole agent</span></header>
+              <p class="card-text">A leading Italian company in the manufacture and distribution of pneumatic components.</p>
+              <ul class="chips"><li>Pneumatic components</li></ul>
+            </article>
+          </div>
+        </div>
+
+        <div id="panel-sealing" data-tab="tab-sealing" class="panel mt-6">
+          <h3 class="panel-title">Sealing</h3>
+          <div class="grid gap-5 lg:grid-cols-2">
+            <article class="card reveal lg:col-span-2">
+              <header class="card-head"><h4 class="brand-title">Freudenberg Sealing Technologies <span class="sub-brand">Merkel</span></h4><span class="cat">Seals &amp; vibration control</span></header>
+              <p class="card-text">One single source for seals and vibration control products: more than 300,000 items, plus customer-specific and complete sector-specific solutions.</p>
+              <p class="figure"><strong>300,000+</strong> items</p>
+              <ul class="chips"><li>Merkel piston seals</li><li>Merkel rod seals</li><li>Merkel dust seals</li><li>Merkel guide rings</li><li>Merkel packings</li></ul>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
     <section id="contact" aria-labelledby="contact-title">
-      <div class="wrap py-16 sm:py-24">
-        <div class="reveal max-w-3xl">
+      <div class="wrap py-12 sm:py-16">
+        <div class="reveal flex flex-wrap items-end justify-between gap-4">
           <h2 id="contact-title" class="h2">Talk to our team</h2>
-          <p class="mt-4 text-body">Email <a class="link" href="mailto:info@almasry-office.com">info@almasry-office.com</a></p>
+          <a class="mail-chip" href="mailto:info@almasry-office.com"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>info@almasry-office.com</a>
         </div>
-
-        <div class="mt-10 grid gap-6 lg:grid-cols-2">
-          <article class="card reveal" itemscope itemtype="https://schema.org/LocalBusiness">
-            <h3 class="card-title">Alexandria office</h3>
-            <address class="mt-2 not-italic text-body">Semoha, Victor Amanwell St., Trade Market, Store 20, Alexandria, Egypt</address>
-            <ul class="contact-list mt-5">
-              <li><span>Tel / Fax</span><a href="tel:+2034293041">+20 3 429 3041</a></li>
-              <li><span>Tel</span><a href="tel:+2034264820">+20 3 426 4820</a></li>
-              <li><span>Office mobile</span><a href="tel:+201001664845">+20 100 166 4845</a></li>
+        <div class="mt-6 grid gap-5 lg:grid-cols-3">
+          <article class="card reveal">
+            <header class="contact-head"><span class="icon-badge"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg></span><h3 class="card-title">Alexandria office</h3></header>
+            <p class="addr"><svg class="h-4 w-4 mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Semoha, Victor Amanwell St., Trade Market, Store 20, Alexandria, Egypt</span></p>
+            <ul class="contact-list mt-4">
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h8l2 2v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Tel / Fax</span><a href="tel:+2034293041">+20 3 429 3041</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C3 4.1 4.1 3 5.5 3h1.6c.6 0 1.1.4 1.3 1l1 3.2c.2.6 0 1.2-.5 1.5l-1.4 1a11.5 11.5 0 0 0 5.8 5.8l1-1.4c.3-.5 1-.7 1.5-.5l3.2 1c.6.2 1 .7 1 1.3v1.6c0 1.4-1.1 2.5-2.5 2.5h-1C9.6 21 3 14.4 3 6.5v-1Z"/></svg>Tel</span><a href="tel:+2034264820">+20 3 426 4820</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Office mobile</span><a href="tel:+201001664845">+20 100 166 4845</a></li>
             </ul>
-            <h4 class="spec-head mt-6">Sales</h4>
+            <h4 class="sub-head">Sales</h4>
             <ul class="contact-list">
-              <li><span>Kamal Al-Masry</span><a href="tel:+201001201144">+20 100 120 1144</a></li>
-              <li><span>Mohamed Ter Elbar</span><a href="tel:+201001664840">+20 100 166 4840</a></li>
-              <li><span>Mohamed Farouk</span><a href="tel:+201001664842">+20 100 166 4842</a></li>
-              <li><span>Amr Abd El-Haliem</span><a href="tel:+201001664841">+20 100 166 4841</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Kamal Al-Masry</span><a href="tel:+201001201144">+20 100 120 1144</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mohamed Ter Elbar</span><a href="tel:+201001664840">+20 100 166 4840</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mohamed Farouk</span><a href="tel:+201001664842">+20 100 166 4842</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Amr Abd El-Haliem</span><a href="tel:+201001664841">+20 100 166 4841</a></li>
             </ul>
           </article>
-
-          <div class="grid gap-6">
-            <article class="card reveal" style="--d:1">
-              <h3 class="card-title">Borg El Arab office</h3>
-              <address class="mt-2 not-italic text-body">Aly Ibn Aby Taleb St., Commercial Housing, Building 17, Shop No. 37, Borg El Arab, Alexandria, Egypt</address>
-              <ul class="contact-list mt-5">
-                <li><span>Tel / Fax</span><a href="tel:+2034593385">+20 3 459 3385</a></li>
-              </ul>
-              <h4 class="spec-head mt-6">Sales</h4>
-              <ul class="contact-list">
-                <li><span>Mohamed Abdallah</span><a href="tel:+201001664843">+20 100 166 4843</a></li>
-                <li><span>Ayman Kamal</span><a href="tel:+201001664844">+20 100 166 4844</a></li>
-              </ul>
-            </article>
-            <article class="card reveal" style="--d:2">
-              <h3 class="card-title">Technical support</h3>
-              <ul class="contact-list mt-4">
-                <li><span>Kamal Al-Masry</span><a href="tel:+201001201144">+20 100 120 1144</a></li>
-                <li><span>Mohamed Farouk</span><a href="tel:+201001664842">+20 100 166 4842</a></li>
-              </ul>
-            </article>
-          </div>
+          <article class="card reveal" style="--d:1">
+            <header class="contact-head"><span class="icon-badge"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></svg></span><h3 class="card-title">Borg El Arab office</h3></header>
+            <p class="addr"><svg class="h-4 w-4 mt-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Aly Ibn Aby Taleb St., Commercial Housing, Building 17, Shop No. 37, Borg El Arab, Alexandria, Egypt</span></p>
+            <ul class="contact-list mt-4">
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h8l2 2v4M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Tel / Fax</span><a href="tel:+2034593385">+20 3 459 3385</a></li>
+            </ul>
+            <h4 class="sub-head">Sales</h4>
+            <ul class="contact-list">
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mohamed Abdallah</span><a href="tel:+201001664843">+20 100 166 4843</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Ayman Kamal</span><a href="tel:+201001664844">+20 100 166 4844</a></li>
+            </ul>
+          </article>
+          <article class="card reveal" style="--d:2">
+            <header class="contact-head"><span class="icon-badge"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.1-1.3 2-3 2h-3"/></svg></span><h3 class="card-title">Technical support</h3></header>
+            <ul class="contact-list mt-4">
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Kamal Al-Masry</span><a href="tel:+201001201144">+20 100 120 1144</a></li>
+              <li><span class="row-label"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Mohamed Farouk</span><a href="tel:+201001664842">+20 100 166 4842</a></li>
+            </ul>
+            <a class="mail-chip mt-5" href="mailto:info@almasry-office.com"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email us</a>
+          </article>
         </div>
       </div>
     </section>
