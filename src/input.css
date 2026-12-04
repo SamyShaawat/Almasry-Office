@@ -35,7 +35,6 @@
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1280px]; padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right)); }
   @media (width >= 40rem) { .wrap { padding-inline: 2rem; } }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-fg-brand; }
   .h2 { @apply font-bold tracking-tight text-heading; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.15; }
 
   /* Buttons */
