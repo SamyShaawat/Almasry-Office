@@ -6,7 +6,7 @@ Replace the 2003 Flash site (almasry-office.com) with one modern landing page th
 ## Goals
 - Simple, modern, fast single page; fully responsive.
 - Full on-page + technical SEO.
-- Look grounded in a real design system (Siemens iX), not a generic AI template.
+- Look grounded in a real design system (Flowbite; was Siemens iX until 2026-12-05), not a generic AI template.
 
 ## Non-goals
 - No new marketing copy, stats, testimonials, photos or claims. Only content from the old site.
@@ -37,10 +37,10 @@ Replace the 2003 Flash site (almasry-office.com) with one modern landing page th
 - B. Landing + 3 product pages — better brand-search ranking, more upkeep. Possible later.
 - C. Same as A with Material Design 3 — softer, app-like feel.
 
-Design system: **Siemens iX** picked over Flowbite (generic risk) and Atlassian (office feel); IBM Carbon rejected by owner.
+Design system: **Flowbite** (owner switched from Siemens iX on 2026-12-05). Flowbite 4 tokens + plugin; brand tokens set to logo navy. Flowbite JS not used — own tabs/menu script kept (works without JS).
 
 ## Design
-- **Design language:** Siemens iX principles — small radius, 8px spacing grid, dense info layout, clear type scale, restrained colour, strong section dividers. Rebuilt with Tailwind, not iX components.
+- **Design language:** Flowbite 4 default theme — `rounded-base` (12px), `shadow-xs`, Flowbite button / card / underline tabs / badge / alert styles, token classes (`bg-brand`, `text-heading`, `text-body`, `border-default`).
 - **Colours (from logo):** primary navy `#344a79`, steel grey `#868686`, white, near-black text; navy tints for surfaces.
 - **Font:** Inter (self-hosted woff2) — iX's Siemens Sans is proprietary.
 - **Logo:** existing image unchanged; swapped when owner supplies a sharper file.
