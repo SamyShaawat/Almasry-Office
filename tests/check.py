@@ -109,6 +109,20 @@ def check_review_fixes():
     assert "eyebrow" not in html, "small labels above headings removed (owner request)"
 
 
+
+def check_images_lazy():
+    html = load()
+    imgs = re.findall(r"<img[^>]*>", html)
+    assert imgs, "no images found"
+    for img in imgs:
+        if 'src="assets/logo.jpg"' in img:
+            # logo is the LCP element: must load eagerly with high priority
+            assert 'fetchpriority="high"' in img and 'loading="lazy"' not in img, "logo must stay eager"
+        else:
+            assert 'loading="lazy"' in img and 'decoding="async"' in img, f"image not lazy: {img[:80]}"
+        assert "width=" in img and "height=" in img, f"image missing size: {img[:80]}"
+
+
 def main():
     checks = [f for n, f in sorted(globals().items()) if n.startswith("check_") and callable(f)]
     failed = 0
