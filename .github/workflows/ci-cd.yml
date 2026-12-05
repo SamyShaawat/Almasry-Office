@@ -69,6 +69,10 @@ jobs:
           PORT: ${{ secrets.SSH_PORT }}
           USER: ${{ secrets.SSH_USER }}
         run: |
+          # Cache-bust: stamp commit onto CSS/JS so year-long browser cache never serves stale files
+          V="${GITHUB_SHA::8}"
+          sed -i "s#href=\"styles.css\"#href=\"styles.css?v=$V\"#; s#src=\"main.js\"#src=\"main.js?v=$V\"#" site/index.html
+          grep -q "styles.css?v=$V" site/index.html && grep -q "main.js?v=$V" site/index.html
           ssh -i ~/.ssh/id -p "$PORT" "$USER@$HOST" "mkdir -p '$DEPLOY_PATH'"
           rsync -az -e "ssh -i ~/.ssh/id -p $PORT" site/ "$USER@$HOST:$DEPLOY_PATH/"
           echo "Deployed to $DEPLOY_PATH"
