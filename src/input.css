@@ -223,9 +223,6 @@
   /* Email, prominent */
 
   /* Footer email with icon */
-  .footer-mail { @apply inline-flex items-center gap-2.5 font-semibold text-white; }
-  .footer-mail-icon { @apply inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition-[background-color,color] duration-200; }
-  @media (hover: hover) { .footer-mail:hover .footer-mail-icon { @apply bg-white text-brand; } .footer-mail:hover { @apply underline underline-offset-4; } }
 
   /* About boxes */
   .pill-box { @apply rounded-base border border-default bg-neutral-secondary-soft p-4 text-sm font-semibold text-heading; }
