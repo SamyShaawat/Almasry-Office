@@ -2,7 +2,7 @@
 
 Landing page for **Al Masry Office for Industrial Services** (Alexandria, Egypt): hydraulic, pneumatic and sealing components, systems and overhaul service.
 
-**Live demo:** https://demo.almasry-office.com/
+**Live demo:** https://almasry-office.com/demo/
 
 Replaces the 2003 Flash site at almasry-office.com, which stays untouched until launch. All content comes from the old site; nothing is invented.
 
@@ -42,7 +42,7 @@ site/            deploy root (uploaded as-is)
   main.js        interactions
   styles.css     build output (not committed)
   assets/        logo, favicons, fonts, product photos (WebP)
-  .htaccess      HTTPS, 301s from old .shtml pages, noindex on demo host, caching
+  .htaccess      HTTPS, 301s from old .shtml pages, noindex on /demo path, caching
   robots.txt, sitemap.xml
 src/input.css    Tailwind source: Flowbite theme, tokens, components, animations
 tests/check.py   static checks
@@ -56,7 +56,7 @@ GitHub Actions (`.github/workflows/ci-cd.yml`) runs **on merge to `dev`** only:
 1. **ci** — build CSS, run `tests/check.py`
 2. **deploy** (only if ci passes) — `rsync` `site/` to the cPanel server over SSH
 
-Deploy target is the repo variable `DEPLOY_PATH` (currently `public_html/demo.almasry-office.com`). Set it to `public_html` to go live on almasry-office.com.
+Deploy target is the repo variable `DEPLOY_PATH` (currently `public_html/demo`). Set it to `public_html` to go live on almasry-office.com.
 
 Required `production` environment secrets: `SSH_PRIVATE_KEY`, `SSH_HOST`, `SSH_USER`, `SSH_PORT`.
 
