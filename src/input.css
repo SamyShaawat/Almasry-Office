@@ -172,8 +172,6 @@
   @media (hover: hover) { .spec-table tbody tr:hover { @apply bg-brand-softer; } }
 
   /* Email, prominent */
-  .header-mail { @apply items-center gap-2 rounded-full border border-default px-4 py-2 text-sm font-semibold text-fg-brand transition-colors duration-200; }
-  @media (hover: hover) { .header-mail:hover { @apply border-brand bg-brand text-white; } }
   .mail-band { @apply mt-6 flex items-center gap-4 rounded-base border border-brand-medium bg-brand-softer p-4 transition-[background-color,border-color] duration-300 sm:p-5; }
   .mail-addr { @apply font-display text-2xl leading-tight font-bold text-fg-brand sm:text-3xl; overflow-wrap: anywhere; }
   @media (hover: hover) { .mail-band:hover { @apply border-brand bg-brand-soft; } .mail-band:hover .icon-badge { @apply bg-brand text-white; } }
