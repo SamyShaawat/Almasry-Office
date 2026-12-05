@@ -30,7 +30,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
-  body { @apply text-heading font-sans antialiased; background: #0d1830; }
+  body { @apply text-heading font-sans antialiased; background: #f4f6fa; }
   img { max-width: 100%; height: auto; }
   :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
 }
@@ -118,25 +118,18 @@
   @media (hover: hover) { .contact-list a:hover, .link:hover { background-size: 100% 1px; } }
 
 
-  /* Page-wide moving background (fixed layer behind everything) */
-  .page-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(160deg, #0d1830 0%, #1b2c52 45%, #0f1d3a 100%); }
+  /* Page-wide moving background (fixed layer behind everything), light so cards don't pop */
+  .page-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: #f4f6fa; }
   .page-bg > span { position: absolute; pointer-events: none; will-change: transform; }
   .orb { border-radius: 9999px; }
-  .orb-a { width: 60vmax; height: 60vmax; top: -20vmax; right: -15vmax; background: radial-gradient(circle, rgb(52 74 121 / .75), transparent 65%); animation: orb-a 26s ease-in-out infinite alternate; }
-  .orb-b { width: 55vmax; height: 55vmax; bottom: -25vmax; left: -20vmax; background: radial-gradient(circle, rgb(134 134 134 / .28), transparent 65%); animation: orb-b 32s ease-in-out infinite alternate; }
-  .orb-c { width: 35vmax; height: 35vmax; top: 35%; left: 40%; background: radial-gradient(circle, rgb(90 118 178 / .35), transparent 65%); animation: orb-c 22s ease-in-out infinite alternate; }
-  .sheen { inset: -50%; background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / .05) 50%, transparent 60%); animation: sheen 14s linear infinite; }
-  .bg-grid { inset: 0; background-image: linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 20%, #000, transparent 70%); animation: grid-drift 40s linear infinite; }
+  .orb-a { width: 55vmax; height: 55vmax; top: -18vmax; right: -12vmax; background: radial-gradient(circle, rgb(52 74 121 / .16), transparent 65%); animation: orb-a 14s ease-in-out infinite alternate; }
+  .orb-b { width: 50vmax; height: 50vmax; bottom: -20vmax; left: -15vmax; background: radial-gradient(circle, rgb(134 134 134 / .16), transparent 65%); animation: orb-b 18s ease-in-out infinite alternate; }
+  .orb-c { width: 32vmax; height: 32vmax; top: 35%; left: 40%; background: radial-gradient(circle, rgb(90 118 178 / .13), transparent 65%); animation: orb-c 12s ease-in-out infinite alternate; }
+  .sheen { inset: -50%; background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / .55) 50%, transparent 58%); animation: sheen 9s linear infinite; }
+  .bg-grid { inset: 0; background-image: linear-gradient(rgb(52 74 121 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(52 74 121 / .06) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 70% 20%, #000, transparent 75%); animation: grid-drift 20s linear infinite; }
 
-  /* Light text on the dark background; cards keep the light palette */
-  .on-dark { --color-heading: #ffffff; --color-body: #c9d2e3; --color-body-subtle: #9aa6bd; --color-fg-brand: #a9bbe3; --color-default: rgb(255 255 255 / .12); --color-default-medium: rgb(255 255 255 / .2); --color-default-strong: rgb(255 255 255 / .3); --color-neutral-secondary-medium: rgb(255 255 255 / .08); --color-neutral-tertiary-medium: rgb(255 255 255 / .16); }
-  .on-dark :is(.card, .brand-tile, .panel-intro, .pill-box) { --color-heading: #1a1f2b; --color-body: #5f6266; --color-body-subtle: #868686; --color-fg-brand: #344a79; --color-default: #e5e7eb; --color-default-medium: #e5e7eb; --color-default-strong: #d1d5db; --color-neutral-secondary-medium: #f9fafb; --color-neutral-tertiary-medium: #f3f4f6; }
-  .on-dark .pill-box { @apply bg-white; }
-  .on-dark .btn-ghost { @apply border-white/30 bg-white/10 text-white; }
-  @media (hover: hover) { .on-dark .btn-ghost:hover { @apply bg-white text-brand; } }
-  .on-dark .btn-primary { @apply bg-white text-brand; }
-  @media (hover: hover) { .on-dark .btn-primary:hover { @apply bg-brand-soft; } }
-  .on-dark .tab-indicator { @apply bg-white; }
+  /* Containers blend into the background instead of standing out */
+  :is(.card, .brand-tile, .panel-intro, .pill-box) { box-shadow: none; background-color: rgb(255 255 255 / .72); border-color: rgb(52 74 121 / .08); }
 
   /* Moving background: drifting grid + product conveyor (old-site photos), never under text */
   .hero-grid { animation: grid-drift 40s linear infinite; }
@@ -260,9 +253,9 @@
 @keyframes needle { 0%,100% { transform: rotate(-70deg); } 50% { transform: rotate(10deg); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes shimmer { to { background-position: -200% 0; } }
-@keyframes orb-a { to { transform: translate(-12vmax, 10vmax) scale(1.1); } }
-@keyframes orb-b { to { transform: translate(14vmax, -8vmax) scale(1.15); } }
-@keyframes orb-c { to { transform: translate(-18vmax, -12vmax) scale(.9); } }
+@keyframes orb-a { to { transform: translate(-25vmax, 18vmax) scale(1.2); } }
+@keyframes orb-b { to { transform: translate(28vmax, -14vmax) scale(1.25); } }
+@keyframes orb-c { to { transform: translate(-30vmax, -20vmax) scale(.8); } }
 @keyframes sheen { from { transform: translateX(-30%); } to { transform: translateX(30%); } }
 @keyframes ring { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
 @keyframes draw-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
