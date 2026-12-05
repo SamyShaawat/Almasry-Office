@@ -34,7 +34,7 @@ jobs:
     environment: production
     concurrency: deploy
     env:
-      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || 'demo.almasry-office.com' }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || 'public_html/demo' }}
     steps:
       # Repo uses SHA-256 objects; actions/checkout fetches by SHA and fails, so clone by branch name.
       - name: Checkout
