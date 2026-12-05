@@ -53,7 +53,8 @@ def check_motion():
     assert (SITE / "main.js").exists(), "main.js missing"
     assert "prefers-reduced-motion" in css, "no reduced-motion rule"
     assert "hover:hover" in css.replace(" ", ""), "hover effects not gated"
-    assert re.search(r"\.js \.reveal\{", css), "reveal hiding must be scoped to .js"
+    if ".reveal{" in css:
+        assert re.search(r"\.js \.reveal\{", css), "reveal hiding must be scoped to .js"
     assert not re.search(r"(^|})\.reveal\{[^}]*opacity:0", css), "bare .reveal hides content without JS"
     m = re.search(r'<button[^>]*class="[^"]*menu-btn[^"]*"[^>]*>', html)
     assert m and "aria-expanded=" in m.group(0) and "aria-controls=" in m.group(0), "mobile menu button needs aria"

@@ -5,13 +5,15 @@
     "node": ">=26"
   },
   "scripts": {
-    "build": "tailwindcss -i src/input.css -o site/styles.css --minify",
+    "build": "npm run -s build:figure && tailwindcss -i src/input.css -o site/styles.css --minify",
     "dev": "tailwindcss -i src/input.css -o site/styles.css --watch",
-    "check": "python3 tests/check.py"
+    "check": "python3 tests/check.py",
+    "build:figure": "cat src/hairline/kernel.js src/hairline/host.js src/hairline/cylinder.js > site/hairline.js"
   },
   "devDependencies": {
+    "@astryxdesign/core": "^0.7.19",
+    "@astryxdesign/theme-neutral": "^0.7.19",
     "@tailwindcss/cli": "4.3.5",
-    "flowbite": "^4.0.2",
     "tailwindcss": "4.3.5"
   }
 }
