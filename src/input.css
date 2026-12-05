@@ -99,7 +99,6 @@
   }
   .card-title { @apply text-lg font-semibold tracking-tight text-heading sm:text-xl; }
   .card-text { @apply mt-3 leading-relaxed text-body; }
-  .agent { @apply text-xs font-semibold tracking-wide text-fg-brand uppercase; }
   /* Flowbite alert (info) */
   .note { @apply rounded-base border border-brand-subtle bg-brand-softer p-4 text-sm text-fg-brand-strong; }
   .spec-head { @apply mb-2 text-xs font-semibold tracking-wider text-fg-brand uppercase; }

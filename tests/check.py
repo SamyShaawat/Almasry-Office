@@ -25,8 +25,8 @@ def check_shell():
     assert (SITE / "styles.css").stat().st_size > 1000, "styles.css not built"
 
 
-TEL = ["+2034293041", "+2034264820", "+2034593385", "+201001201144", "+201001664840",
-       "+201001664842", "+201001664841", "+201001664845", "+201001664843", "+201001664844"]
+TEL = ["+2034293041", "+2034264820", "+2034593385", "+201001201144",
+       "+201001664842", "+201001664845"]
 BRANDS = ["Bosch Rexroth", "Eaton", "Vickers", "Char-Lynn", "Aeroquip", "Uranie",
           "AVENTICS", "Emerson", "Metal Work", "Freudenberg Sealing Technologies", "Merkel"]
 
@@ -145,6 +145,14 @@ def check_caching():
     assert "immutable" in ht, "versioned CSS/JS must be long-cached"
     wf = (ROOT / ".github/workflows/ci-cd.yml").read_text()
     assert "styles.css?v=" in wf and "main.js?v=" in wf, "deploy must cache-bust CSS/JS"
+
+
+def check_client_feedback():
+    html = load()
+    for gone in ("Ter Elbar", "Mohamed Abdallah", "Amr Abd El-Haliem", "Ayman Kamal",
+                 "1001664840", "1001664841", "1001664843", "1001664844", "Sole agent", "distributor"):
+        assert gone not in html, f"must be removed: {gone}"
+    assert "respective owners" in html, "IP/rights notice missing"
 
 
 def main():
