@@ -84,9 +84,8 @@
   @media (hover: hover) { .tab:hover { @apply border-default-strong text-heading; } }
   .tab-indicator { @apply pointer-events-none absolute bottom-0 left-0 h-0.5 bg-brand transition-[transform,width] duration-300; width: 0; }
   .tabs { scrollbar-width: none; }
-  .no-js .tabs, .no-js .tab-indicator { display: none; }
+  .no-js .tabs, .no-js .tab-indicator { display: none !important; } /* beats the flex utility */
   .panel-title { @apply mb-6 text-lg font-bold text-heading; }
-  .js .panel-title { @apply sr-only; }
   .js .panel[hidden] { display: none; }
   .js .panel.is-active { animation: fade-up 350ms var(--ease-out-ix) both; }
 
@@ -126,6 +125,28 @@
   .conveyor:hover .conveyor-track { animation-play-state: paused; }
   .conveyor li { @apply shrink-0 overflow-hidden rounded-base bg-white p-2 shadow-xs; }
   .conveyor img { @apply h-24 w-auto rounded-[8px] object-contain sm:h-28; }
+
+  /* Field illustrations: original line art, animated parts (wrapper groups, not the svg element) */
+  .panel-intro { @apply mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-base border border-default bg-neutral-primary-soft p-4 shadow-xs sm:p-5; }
+  .panel-intro .panel-title { @apply mb-0 font-display text-3xl uppercase sm:text-4xl; }
+  .field-art { @apply w-32 shrink-0 sm:w-56; }
+  .field-art svg { @apply h-auto w-full; overflow: visible; }
+  .field-art .ln { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .field-art .thin { stroke-width: 2; stroke: var(--color-body-subtle); }
+  .field-art .fill-b { fill: var(--color-brand); }
+  .field-art .fill-s { fill: var(--color-body-subtle); stroke: none; }
+  .field-art .fill-w { fill: #fff; }
+  .field-art .o { fill-opacity: .15; }
+  .field-art .needle-ln { stroke: #c2410c; stroke-width: 3; }
+  .field-art .piston { animation: stroke-move 2.8s ease-in-out infinite; }
+  .field-art .piston.fast { animation-duration: 1.4s; animation-timing-function: cubic-bezier(.7,0,.3,1); }
+  .field-art .flow, .field-art .air { stroke: var(--color-brand-medium); stroke-width: 3; stroke-dasharray: 6 10; animation: flow-dash .8s linear infinite; }
+  .field-art .air { stroke-dasharray: 2 8; animation-duration: .5s; }
+  .field-art .needle { transform-box: fill-box; transform-origin: 0% 100%; animation: needle 2.8s ease-in-out infinite; }
+  .field-art .spin { transform-box: fill-box; transform-origin: center; animation: spin 14s linear infinite; }
+  .field-art .spin.rev { animation-direction: reverse; animation-duration: 10s; }
+  .field-art .spin.slow { animation-duration: 22s; }
+  .panel[hidden] .field-art * { animation-play-state: paused; }
 
   /* Hero stats + brand wall */
   .stat { @apply flex items-baseline gap-2; }
@@ -199,6 +220,10 @@
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes conveyor { to { transform: translateX(-100%); } }
 @keyframes grid-drift { to { background-position: 48px 48px, 48px 48px; } }
+@keyframes stroke-move { 0%,100% { transform: translateX(-40px); } 50% { transform: translateX(0); } }
+@keyframes flow-dash { to { stroke-dashoffset: -16; } }
+@keyframes needle { 0%,100% { transform: rotate(-70deg); } 50% { transform: rotate(10deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
 @keyframes ring { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
 @keyframes draw-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
