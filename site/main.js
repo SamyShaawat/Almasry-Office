@@ -120,6 +120,23 @@
     panels[i].querySelectorAll(".reveal").forEach((el) => { el.classList.remove("is-in"); void el.offsetWidth; el.classList.add("is-in"); });
   }));
 
+  // Skeleton: reveal each image once loaded (or failed), shimmer until then
+  document.querySelectorAll(".skel").forEach((box) => {
+    const img = box.querySelector("img");
+    const done = () => box.classList.add("is-loaded");
+    if (!img || (img.complete && img.naturalWidth)) done();
+    else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); }
+  });
+
+  // Endless strip: clone items until each track is at least as wide as the screen (no gap on 2K/4K)
+  const tracks = document.querySelectorAll(".conveyor-track");
+  const fillTracks = () => tracks.forEach((tr) => {
+    const set = [...tr.children].slice(0, 12);
+    while (tr.scrollWidth < innerWidth + 200) set.forEach((li) => { const c = li.cloneNode(true); c.querySelector("img").alt = ""; tr.append(c); });
+  });
+  fillTracks();
+  addEventListener("resize", fillTracks, { passive: true });
+
   // Footer year
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 

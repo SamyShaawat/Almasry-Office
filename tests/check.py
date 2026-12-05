@@ -18,7 +18,7 @@ def check_shell():
     for sid in ("about", "products", "contact"):
         assert f'id="{sid}"' in html, f"missing section #{sid}"
     assert '<link rel="stylesheet" href="styles.css">' in html, "styles.css not linked"
-    m = re.search(r'<img[^>]*src="assets/logo\.jpg"[^>]*>', html)
+    m = re.search(r'<img[^>]*src="assets/logo\.webp"[^>]*>', html)
     assert m, "logo img missing"
     for attr in ("alt=", "width=", "height="):
         assert attr in m.group(0), f"logo img missing {attr}"
@@ -115,12 +115,13 @@ def check_images_lazy():
     imgs = re.findall(r"<img[^>]*>", html)
     assert imgs, "no images found"
     for img in imgs:
-        if 'src="assets/logo.jpg"' in img:
+        if 'src="assets/logo.webp"' in img:
             # logo is the LCP element: must load eagerly with high priority
             assert 'fetchpriority="high"' in img and 'loading="lazy"' not in img, "logo must stay eager"
         else:
             assert 'loading="lazy"' in img and 'decoding="async"' in img, f"image not lazy: {img[:80]}"
         assert "width=" in img and "height=" in img, f"image missing size: {img[:80]}"
+        assert re.search(r'src="[^"]+\.webp"', img), f"image not webp: {img[:80]}"
 
 
 def main():
