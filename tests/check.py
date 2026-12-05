@@ -139,6 +139,14 @@ def check_lazy():
     assert "content-visibility: auto" in (ROOT / "src/input.css").read_text(), "below-fold sections must render lazily"
 
 
+def check_caching():
+    ht = (SITE / ".htaccess").read_text()
+    assert 'Header set Cache-Control "no-cache"' in ht, "HTML must revalidate"
+    assert "immutable" in ht, "versioned CSS/JS must be long-cached"
+    wf = (ROOT / ".github/workflows/ci-cd.yml").read_text()
+    assert "styles.css?v=" in wf and "main.js?v=" in wf, "deploy must cache-bust CSS/JS"
+
+
 def main():
     checks = [f for n, f in sorted(globals().items()) if n.startswith("check_") and callable(f)]
     failed = 0
