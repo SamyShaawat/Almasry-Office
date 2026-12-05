@@ -124,6 +124,21 @@ def check_images_lazy():
         assert re.search(r'src="[^"]+\.webp"', img), f"image not webp: {img[:80]}"
 
 
+def check_page_skeleton():
+    html = load()
+    assert 'id="page-skel"' in html, "page skeleton missing"
+    assert html.index("#page-skel{") < html.index('href="styles.css"'), "skeleton CSS must be inline before styles.css"
+    assert 'addEventListener("load"' in html and "setTimeout(h," in html, "skeleton needs load hide + timeout"
+
+
+def check_lazy():
+    html = load()
+    imgs = re.findall(r"<img[^>]*>", html)
+    eager = [i for i in imgs if 'loading="lazy"' not in i]
+    assert len(eager) == 1 and "logo.webp" in eager[0], "all images except header logo must be lazy"
+    assert "content-visibility: auto" in (ROOT / "src/input.css").read_text(), "below-fold sections must render lazily"
+
+
 def main():
     checks = [f for n, f in sorted(globals().items()) if n.startswith("check_") and callable(f)]
     failed = 0

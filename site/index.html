@@ -60,9 +60,20 @@
   </script>
   <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <style>
+/* Page skeleton: inline so it paints before styles.css on slow phones */
+#page-skel{position:fixed;inset:0;z-index:9999;background:#fff;padding:20px;display:flex;flex-direction:column;gap:16px;transition:opacity .3s}
+#page-skel.gone{opacity:0;pointer-events:none}
+#page-skel i{display:block;border-radius:8px;background:linear-gradient(90deg,#eef0f3 25%,#f7f8fa 50%,#eef0f3 75%) 0 0/200% 100%;animation:ps 1.2s linear infinite}
+@keyframes ps{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){#page-skel i{animation:none}}
+</style>
+<noscript><style>#page-skel{display:none}</style></noscript>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body class="min-h-svh">
+<div id="page-skel" aria-hidden="true"><i style="height:48px;width:160px"></i><i style="height:40px;width:85%"></i><i style="height:40px;width:60%"></i><i style="height:20px;width:90%"></i><i style="height:20px;width:75%"></i><i style="height:44px;width:180px"></i><i style="flex:1;width:100%"></i></div>
+<script>(function(){var s=document.getElementById("page-skel");function h(){s.classList.add("gone");setTimeout(function(){s.remove()},400)}if(document.readyState==="complete")h();else addEventListener("load",h);setTimeout(h,8000)})();</script>
   <div class="page-bg" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="sheen"></span><span class="bg-grid"></span></div>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-base focus:bg-brand focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 

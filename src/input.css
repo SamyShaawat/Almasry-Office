@@ -167,6 +167,9 @@
   .field-art .spin.slow { animation-duration: 22s; }
   .panel[hidden] .field-art * { animation-play-state: paused; }
 
+  /* Lazy render: skip layout/paint of below-fold sections until near viewport */
+  main > section:not(#hero) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
   /* Skeleton loading: shimmer until the image has loaded */
   .skel { @apply relative; background: linear-gradient(90deg, var(--color-neutral-tertiary) 25%, var(--color-neutral-secondary-medium) 50%, var(--color-neutral-tertiary) 75%) 0 0 / 200% 100%; animation: shimmer 1.2s linear infinite; }
   .skel.is-loaded { background: #fff; animation: none; }
