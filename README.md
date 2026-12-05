@@ -67,7 +67,7 @@ Required `production` environment secrets: `SSH_PRIVATE_KEY`, `SSH_HOST`, `SSH_U
 
 ## Before going live
 
-- Confirm phone numbers, brands carried, and "Sole agent" status
+- Confirm phone numbers and brands carried
 - Back up the old site files, then set `DEPLOY_PATH=public_html`
 
 © Al Masry Office for Industrial Services · Powered by [Rowad](https://rowad.com)

@@ -30,7 +30,7 @@ Replace the 2003 Flash site (almasry-office.com) with one modern landing page th
 
 ### Owner must verify before launch
 - Each salesperson still on listed number.
-- Brands still carried; "Sole Agent" (Vickers, Metal Work) still valid.
+- Brands still carried.
 
 ## Approaches considered
 - **A. Single static HTML page** — picked. Matches "just a landing page"; fastest; strongest one-page SEO.

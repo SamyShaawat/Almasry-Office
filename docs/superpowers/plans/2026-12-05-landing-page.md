@@ -91,12 +91,8 @@ Hero (tagline from `index.shtml`), About (`about.shtml`, typos fixed), Products 
 | Alexandria tel | +20 3 426 4820 | +2034264820 |
 | Borg El Arab tel/fax | +20 3 459 3385 | +2034593385 |
 | Kamal Al-Masry (sales + tech support) | +20 100 120 1144 | +201001201144 |
-| Mohamed Ter Elbar | +20 100 166 4840 | +201001664840 |
 | Mohamed Farouk (sales + tech support) | +20 100 166 4842 | +201001664842 |
-| Amr Abd El-Haliem | +20 100 166 4841 | +201001664841 |
 | Office mobile | +20 100 166 4845 | +201001664845 |
-| Mohamed Abdallah (Borg El Arab) | +20 100 166 4843 | +201001664843 |
-| Ayman Kamal (Borg El Arab) | +20 100 166 4844 | +201001664844 |
 
 - [ ] Step 1: `check_content()`: every `tel:` above present; each brand name present; `1978`, `1992`, `Alexandria`, `Borg El Arab` present; `Suez`, `Lorem`, `testimonial` absent.
 - [ ] Step 2: Run → FAIL.
