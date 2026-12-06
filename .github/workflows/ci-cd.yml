@@ -74,5 +74,13 @@ jobs:
           sed -i "s#href=\"styles.css\"#href=\"styles.css?v=$V\"#; s#src=\"main.js\"#src=\"main.js?v=$V\"#" site/index.html
           grep -q "styles.css?v=$V" site/index.html && grep -q "main.js?v=$V" site/index.html
           ssh -i ~/.ssh/id -p "$PORT" "$USER@$HOST" "mkdir -p '$DEPLOY_PATH'"
+          # One-time go-live: move the old root site into public_html/backup (skipped once backup exists).
+          # Dotfiles stay put; old .htaccess is kept as backup/htaccess.old (rsync overwrites the root one).
+          if [ "$DEPLOY_PATH" = "public_html" ]; then
+            ssh -i ~/.ssh/id -p "$PORT" "$USER@$HOST" 'cd public_html && if [ ! -d backup ]; then
+              mkdir backup && [ -f .htaccess ] && cp .htaccess backup/htaccess.old
+              for f in *; do case "$f" in backup|demo|cgi-bin) ;; *) mv -- "$f" backup/ ;; esac; done
+              echo "Old site moved to backup/"; ls backup; fi'
+          fi
           rsync -az -e "ssh -i ~/.ssh/id -p $PORT" site/ "$USER@$HOST:$DEPLOY_PATH/"
           echo "Deployed to $DEPLOY_PATH"
