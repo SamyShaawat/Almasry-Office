@@ -4,7 +4,7 @@ Landing page for **Al Masry Office for Industrial Services** (Alexandria, Egypt)
 
 **Live:** https://almasry-office.com/ (old site: /backup/)
 
-Replaces the 2003 Flash site at almasry-office.com, which stays untouched until launch. All content comes from the old site; nothing is invented.
+Replaces the 2003 Flash site, now archived at https://almasry-office.com/backup/. All content comes from the old site; nothing is invented.
 
 ## Stack
 
@@ -64,10 +64,5 @@ Required `production` environment secrets: `SSH_PRIVATE_KEY`, `SSH_HOST`, `SSH_U
 
 - Default branch: `dev`
 - One branch + pull request per change, merged into `dev`
-
-## Before going live
-
-- Confirm phone numbers and brands carried
-- Back up the old site files, then set `DEPLOY_PATH=public_html`
 
 © Al Masry Office for Industrial Services · Powered by [Rowad](https://rowad.com)
