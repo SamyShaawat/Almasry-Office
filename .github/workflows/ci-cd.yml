@@ -71,8 +71,8 @@ jobs:
         run: |
           # Cache-bust: stamp commit onto CSS/JS so year-long browser cache never serves stale files
           V="${GITHUB_SHA::8}"
-          sed -i "s#\(styles\.css\|main\.js\)\"#\1?v=$V\"#g" site/index.html site/ar/index.html
-          for f in site/index.html site/ar/index.html; do grep -q "styles.css?v=$V" $f && grep -q "main.js?v=$V" $f || exit 1; done
+          sed -i "s#\(styles\.css\|main\.js\)\"#\1?v=$V\"#g" site/index.html site/ar/index.html site/404.html
+          for f in site/index.html site/ar/index.html; do grep -q "styles.css?v=$V" $f && grep -q "main.js?v=$V" $f || exit 1; done; grep -q "styles.css?v=$V" site/404.html
           ssh -i ~/.ssh/id -p "$PORT" "$USER@$HOST" "mkdir -p '$DEPLOY_PATH'"
           # One-time go-live: move the old root site into public_html/backup (skipped once backup exists).
           # Dotfiles stay put; old .htaccess is kept as backup/htaccess.old (rsync overwrites the root one).
