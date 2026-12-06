@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://almasry-office.com/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://almasry-office.com/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://almasry-office.com/ar/"/>
+    <image:image><image:loc>https://almasry-office.com/assets/al-masry-office-logo.png</image:loc></image:image>
+    <image:image><image:loc>https://almasry-office.com/assets/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://almasry-office.com/assets/products/power-unit.webp</image:loc></image:image>
+    <image:image><image:loc>https://almasry-office.com/assets/products/pumps.webp</image:loc></image:image>
+    <image:image><image:loc>https://almasry-office.com/assets/products/motors.webp</image:loc></image:image>
+    <image:image><image:loc>https://almasry-office.com/assets/products/hoses.webp</image:loc></image:image>
+    <image:image><image:loc>https://almasry-office.com/assets/products/pneumatic.webp</image:loc></image:image>
+    <image:image><image:loc>https://almasry-office.com/assets/products/seals.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://almasry-office.com/ar/</loc>
