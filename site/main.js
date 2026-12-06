@@ -22,7 +22,7 @@
   onScroll();
 
   // Active nav link per section
-  const links = [...document.querySelectorAll(".nav-link")];
+  const links = [...document.querySelectorAll('.nav-link[href^="#"]')]; // skip language switch link
   const sections = links.map((a) => document.querySelector(a.getAttribute("href")));
   if ("IntersectionObserver" in window) {
     const nav = new IntersectionObserver((entries) => {
