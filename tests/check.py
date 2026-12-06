@@ -68,7 +68,7 @@ OLD_PAGES = ["index", "about", "contact", "product", "supplires", "techsupp",
 def check_seo():
     html = load()
     title = re.search(r"<title>(.*?)</title>", html).group(1)
-    assert title == "Al Masry Office for Industrial Services", f"title must be exactly 'Al Masry Office for Industrial Services' (owner request), got {title!r}"
+    assert title == "Al Masry Office for Industrial Services | Hydraulics, Pneumatics &amp; Sealing in Alexandria", f"title must match the Arabic title's pattern (owner request), got {title!r}"
     ar = load("ar/index.html")
     assert '<html lang="ar" dir="rtl"' in ar, "Arabic page must be lang=ar dir=rtl"
     for page in (html, ar):
