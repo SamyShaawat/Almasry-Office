@@ -97,7 +97,11 @@
 body{font-family:"Inter","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
 .display,.h2,.panel-title,.brand-title{font-family:"Barlow Condensed","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-serif}
 .mr-2{margin-right:0;margin-left:.5rem}
-.origin-left{transform-origin:right}
+.origin-left,.nav-link::after,.card::before{transform-origin:right}
+.spec-table{text-align:right}
+.brand-cat::after{content:" ←";transform:translateX(4px)}
+.conveyor{direction:ltr}
+.conveyor-track{animation-direction:reverse}
 a[href^="tel:"],.spec-table td,.figure strong{direction:ltr;unicode-bidi:isolate}
   </style>
 <link rel="stylesheet" href="../styles.css">
@@ -118,7 +122,7 @@ a[href^="tel:"],.spec-table td,.figure strong{direction:ltr;unicode-bidi:isolate
           <li><a class="nav-link" href="#about">من نحن</a></li>
           <li><a class="nav-link" href="#products">المنتجات</a></li>
           <li><a class="nav-link" href="#contact">اتصل بنا</a></li>
-          <li><a class="nav-link" href="../" hreflang="en" lang="en">English</a></li>
+          <li><a class="nav-link inline-flex items-center gap-1.5" href="../" hreflang="en" lang="en"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>English</a></li>
         </ul>
       </nav>
       <button type="button" class="menu-btn md:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="فتح القائمة">
@@ -130,7 +134,7 @@ a[href^="tel:"],.spec-table td,.figure strong{direction:ltr;unicode-bidi:isolate
         <li><a class="block border-b border-default py-4" href="#about">من نحن</a></li>
         <li><a class="block border-b border-default py-4" href="#products">المنتجات</a></li>
         <li><a class="block border-b border-default py-4" href="#contact">اتصل بنا</a></li>
-        <li><a class="block py-4" href="../" hreflang="en" lang="en">English</a></li>
+        <li><a class="flex items-center gap-2 py-4" href="../" hreflang="en" lang="en"><svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>English</a></li>
       </ul>
     </nav>
   </header>
