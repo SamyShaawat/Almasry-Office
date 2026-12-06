@@ -68,7 +68,12 @@ OLD_PAGES = ["index", "about", "contact", "product", "supplires", "techsupp",
 def check_seo():
     html = load()
     title = re.search(r"<title>(.*?)</title>", html).group(1)
-    assert title == "Al Masry Office", f"title must be exactly 'Al Masry Office' (owner request), got {title!r}"
+    assert title == "Al Masry Office for Industrial Services", f"title must be exactly 'Al Masry Office for Industrial Services' (owner request), got {title!r}"
+    ar = load("ar/index.html")
+    assert '<html lang="ar" dir="rtl"' in ar, "Arabic page must be lang=ar dir=rtl"
+    for page in (html, ar):
+        assert 'hreflang="ar" href="https://almasry-office.com/ar/"' in page and 'hreflang="en" href="https://almasry-office.com/"' in page, "hreflang pair"
+    assert not re.search(r'(?:href|src)="assets/', ar), "Arabic page asset paths must be ../assets/"
     desc = re.search(r'<meta name="description" content="([^"]*)"', html)
     assert desc and 50 <= len(desc.group(1)) <= 160, "meta description 50-160 chars"
     assert '<link rel="canonical" href="https://almasry-office.com/">' in html, "canonical"
