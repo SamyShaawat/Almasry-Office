@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found | Al Masry Office for Industrial Services</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#344a79">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+/* 404: one screen, paths are absolute because Apache serves this at any URL depth */
+.nf{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+.nf-main{display:grid;place-items:center;padding:3rem 1rem;text-align:center}
+.nf-code{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(6rem,22vw,12rem);line-height:.85;color:var(--color-brand,#344a79);letter-spacing:-.02em}
+.nf-art{width:min(320px,80vw);margin:1.5rem auto 0}
+.nf-ar{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+.nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:2rem}
+.nf-hr{width:4rem;height:3px;margin:2rem auto;background:var(--color-brand,#344a79);border:0}
+  </style>
+</head>
+<body class="nf">
+  <header class="border-b border-default bg-white">
+    <div class="wrap flex h-16 items-center sm:h-[4.5rem]">
+      <a href="/" aria-label="Al Masry Office — home"><img src="/assets/logo.webp" alt="Al Masry Office for Industrial Services logo" width="276" height="70" class="h-10 w-auto sm:h-12"></a>
+    </div>
+  </header>
+
+  <main class="nf-main">
+    <div>
+      <p class="nf-code" aria-hidden="true">404</p>
+      <div class="field-art nf-art" aria-hidden="true"><svg viewBox="0 0 320 140">
+        <g class="ln">
+          <rect x="70" y="50" width="140" height="44" rx="4"/>
+          <g class="piston"><rect x="150" y="54" width="10" height="36" class="fill-b"/><rect x="160" y="68" width="120" height="8" rx="2" class="fill-s"/><circle cx="286" cy="72" r="8"/></g>
+          <path d="M90 50V28H30v74h40"/>
+          <circle cx="40" cy="28" r="18" class="fill-w"/><path d="M28 34a14 14 0 0 1 24 0" class="thin"/>
+          <g class="needle"><path d="M40 28l10-8" class="needle-ln"/></g>
+        </g>
+      </svg></div>
+
+      <h1 class="h2 mt-6">Page not found</h1>
+      <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-body">This page has moved or no longer exists. Everything we offer is on our main page.</p>
+      <nav class="nf-links" aria-label="Main sections">
+        <a href="/" class="btn btn-primary">Home</a>
+        <a href="/#products" class="btn btn-ghost">Products</a>
+        <a href="/#contact" class="btn btn-ghost">Contact us</a>
+      </nav>
+
+      <hr class="nf-hr">
+
+      <div lang="ar" dir="rtl" class="nf-ar">
+        <h2 class="h2">الصفحة غير موجودة</h2>
+        <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-body">هذه الصفحة نُقلت أو لم تعد موجودة. كل ما نقدمه تجده في صفحتنا الرئيسية.</p>
+        <nav class="nf-links" aria-label="الأقسام الرئيسية">
+          <a href="/ar/" class="btn btn-primary">الرئيسية</a>
+          <a href="/ar/#products" class="btn btn-ghost">المنتجات</a>
+          <a href="/ar/#contact" class="btn btn-ghost">اتصل بنا</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-default bg-dark-strong py-6 text-center text-sm text-white/70">
+    <p>&copy; Al Masry Office for Industrial Services · <span lang="ar">المكتب المصري للخدمات الصناعية</span></p>
+  </footer>
+</body>
+</html>
