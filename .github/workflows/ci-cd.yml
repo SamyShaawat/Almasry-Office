@@ -80,7 +80,9 @@ jobs:
             ssh -i ~/.ssh/id -p "$PORT" "$USER@$HOST" 'cd public_html && if [ ! -d backup ]; then
               mkdir backup && [ -f .htaccess ] && cp .htaccess backup/htaccess.old
               for f in *; do case "$f" in backup|demo|cgi-bin) ;; *) mv -- "$f" backup/ ;; esac; done
-              echo "Old site moved to backup/"; ls backup; fi'
+              echo "Old site moved to backup/"; ls backup; fi
+              # Old preview path: send /demo/* to the live root (demo/ has its own .htaccess, so redirect lives there)
+              mkdir -p demo && printf "RedirectMatch 301 ^/demo(/.*)?$ https://almasry-office.com/\n" > demo/.htaccess'
           fi
           rsync -az -e "ssh -i ~/.ssh/id -p $PORT" site/ "$USER@$HOST:$DEPLOY_PATH/"
           echo "Deployed to $DEPLOY_PATH"
