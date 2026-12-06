@@ -25,10 +25,13 @@ RewriteRule ^0pneumatic\.shtml$ /#products [R=301,L,NE]
 RewriteRule ^0sealing\.shtml$ /#products [R=301,L,NE]
 RewriteRule ^electronic\.shtml$ /#products [R=301,L,NE]
 # Old extensionless URLs still in Google's index (www.almasry-office.com/about etc.)
-RewriteRule ^about/?$ /#about [R=301,L,NE]
-RewriteRule ^contact/?$ /#contact [R=301,L,NE]
-RewriteRule ^techsupp/?$ /#contact [R=301,L,NE]
-RewriteRule ^(product|supplires|00hydraulic|0hydraulic|0pneumatic|0sealing|electronic)/?$ /#products [R=301,L,NE]
+RewriteRule ^(about|about-us)/?$ /#about [R=301,L,NE]
+RewriteRule ^(contact|contact-us|techsupp)/?$ /#contact [R=301,L,NE]
+RewriteRule ^(products?|our-products|supplires|00hydraulic|0hydraulic|0pneumatic|0sealing|electronic)/?$ /#products [R=301,L,NE]
+# Same short paths on the Arabic page
+RewriteRule ^ar/(about|about-us)/?$ /ar/#about [R=301,L,NE]
+RewriteRule ^ar/(contact|contact-us)/?$ /ar/#contact [R=301,L,NE]
+RewriteRule ^ar/(products?|our-products)/?$ /ar/#products [R=301,L,NE]
 
 DirectoryIndex index.html index.shtml
 
